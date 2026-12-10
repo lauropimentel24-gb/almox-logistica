@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Almox Logística — Treinamento para vendedores</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root { --bg:#F3F4F1; --ink:#16202A; --muted:#5E6B76; --petrol:#0E5E6F; --petrol-d:#0A4552; --soft:#E1EFF1; --yellow:#F2A900; --ok:#2E7D4F; --danger:#C0392B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #888; }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--bg); page-break-after: always; display: flex; padding: 110px 130px; gap: 90px; }
+  .slide.dark { background: var(--petrol); color: #fff; }
+  .slide .col { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font-size: 30px; font-weight: 700; color: var(--petrol); text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .kicker i { width: 18px; height: 18px; background: var(--yellow); border-radius: 4px; display: inline-block; }
+  .dark .kicker { color: #CFE6EA; }
+  h1 { font-size: 104px; line-height: 1.02; letter-spacing: -3px; font-weight: 800; }
+  h2 { font-size: 72px; line-height: 1.05; letter-spacing: -2px; font-weight: 800; margin-bottom: 34px; }
+  p, li { font-size: 36px; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  .dark .muted { color: #CFE6EA; }
+  ul { list-style: none; }
+  ul li { padding-left: 54px; position: relative; margin-bottom: 18px; }
+  ul li::before { content: ""; position: absolute; left: 0; top: 16px; width: 26px; height: 26px; border-radius: 7px; background: var(--yellow); }
+  ol { list-style: none; counter-reset: n; }
+  ol li { counter-increment: n; padding-left: 78px; position: relative; margin-bottom: 22px; }
+  ol li::before { content: counter(n); position: absolute; left: 0; top: 2px; width: 52px; height: 52px; border-radius: 50%; background: var(--petrol); color: #fff; font-weight: 800; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+  .phone { width: 400px; height: 866px; border-radius: 56px; background: #0F1418; padding: 12px; box-shadow: 0 40px 90px rgba(10,40,50,.25); flex: none; align-self: center; }
+  .phone img { width: 100%; height: 100%; border-radius: 45px; object-fit: cover; object-position: top; display: block; }
+  .phones { display: flex; gap: 40px; align-items: center; }
+  .phones .phone { width: 340px; height: 736px; border-radius: 48px; }
+  .phones .phone img { border-radius: 38px; }
+  .tip { margin-top: 30px; background: #fff; border-left: 10px solid var(--yellow); border-radius: 14px; padding: 24px 30px; font-size: 31px; line-height: 1.4; }
+  .tip b { color: var(--petrol); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
+  .card { background: #fff; border-radius: 22px; padding: 30px 34px; box-shadow: 0 10px 30px rgba(14,94,111,.08); }
+  .card b { display: block; font-size: 34px; margin-bottom: 8px; }
+  .card span { font-size: 28px; color: var(--muted); line-height: 1.4; display: block; }
+  .num { position: absolute; right: 60px; bottom: 40px; font-size: 24px; color: var(--muted); }
+  .dark .num { color: #CFE6EA; }
+  .quote { font-size: 44px; line-height: 1.5; font-weight: 500; background: rgba(255,255,255,.08); border-radius: 28px; padding: 50px 60px; }
+  .price { font-size: 190px; font-weight: 800; letter-spacing: -6px; line-height: 1; }
+  .bar { width: 380px; height: 14px; border-radius: 7px; background: var(--yellow); margin: 30px 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 capa -->
+<section class="slide dark">
+  <div class="col">
+    <div class="kicker"><i></i>Treinamento para vendedores</div>
+    <h1>Almox Logística</h1>
+    <div class="bar"></div>
+    <p class="muted" style="font-size:44px">Seu almoxarifado no bolso.<br>Como funciona, como demonstrar e como responder ao cliente.</p>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots/00-inicio.png"></div>
+</section>
+
+<!-- 2 o que é -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>O que é</div>
+    <h2>Um aplicativo de celular para controlar o almoxarifado.</h2>
+    <ul>
+      <li>Mostra <b>quanto tem</b> de cada material e <b>onde está</b> (rua, prateleira, posição).</li>
+      <li>Registra tudo que <b>entra e sai</b>, com histórico.</li>
+      <li>Organiza a <b>agenda de caminhões</b> nas docas.</li>
+      <li>Avisa quando um material está <b>acabando</b>.</li>
+    </ul>
+    <div class="tip"><b>Para quem vender:</b> empresas com estoque de materiais e peças, como obras, manutenção, indústrias e centros de distribuição.</div>
+  </div>
+</section>
+
+<!-- 3 problema -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>O problema do cliente</div>
+    <h2>O que acontece hoje sem o app</h2>
+    <div class="grid">
+      <div class="card"><b>📒 Caderno e planilha</b><span>Anotações se perdem e ninguém sabe o saldo certo.</span></div>
+      <div class="card"><b>🔎 "Onde está isso?"</b><span>Tempo perdido procurando material nas prateleiras.</span></div>
+      <div class="card"><b>⚠️ Falta na hora H</b><span>O material acaba e ninguém percebeu a tempo.</span></div>
+      <div class="card"><b>🚚 Fila na doca</b><span>Caminhões chegam juntos e esperam horas.</span></div>
+    </div>
+    <div class="tip">Pergunte ao cliente: <b>"Como vocês controlam o estoque hoje?"</b> A resposta mostra qual dor destacar.</div>
+  </div>
+</section>
+
+<!-- 4 fácil -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Fácil para todas as idades</div>
+    <h2>Feito para quem não gosta de tecnologia.</h2>
+    <ul>
+      <li><b>Botões grandes</b> e coloridos, um para cada tarefa.</li>
+      <li><b>Letras grandes</b> e palavras do dia a dia: "Chegou material", "Retirar material".</li>
+      <li><b>Tutorial</b> passo a passo que abre sozinho no primeiro uso.</li>
+      <li>Funciona <b>sem internet</b>. Não trava no fundo do galpão.</li>
+      <li>Usa a <b>câmera do celular</b> para ler códigos. Não precisa comprar leitor.</li>
+    </ul>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots/00-inicio.png"></div>
+</section>
+
+<!-- 5 tutorial -->
+<section class="slide">
+  <div class="col" style="flex:.8">
+    <div class="kicker"><i></i>Tutorial embutido</div>
+    <h2>O próprio app ensina a usar.</h2>
+    <p class="muted">Abre sozinho na primeira vez. Depois, é só tocar em <b>"Como usar o aplicativo"</b> na tela Início.</p>
+    <div class="tip">Na venda, mostre o tutorial: ele prova que <b>qualquer funcionário</b> aprende sozinho.</div>
+  </div>
+  <div class="phones">
+    <div class="phone"><img src="../../marketing/video/shots/10-tutorial-1.png"></div>
+    <div class="phone"><img src="../../marketing/video/shots/11-tutorial-3.png"></div>
+  </div>
+</section>
+
+<!-- 6 roteiro -->
+<section class="slide dark">
+  <div class="col">
+    <div class="kicker"><i></i>Roteiro de demonstração · 5 minutos</div>
+    <h2>Mostre nesta ordem</h2>
+    <ol>
+      <li>Tela Início: "cada botão é uma tarefa"</li>
+      <li>Chegou material: dar entrada em 3 toques</li>
+      <li>Ler código: apontar a câmera e achar o material</li>
+      <li>Pedidos de material: aprovar e atender</li>
+      <li>Agenda de docas: horário livre e bloqueio de conflito</li>
+      <li>Aviso de estoque baixo e Resumo do dia</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 entrada -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Passo 2 · Chegou material</div>
+    <h2>Entrada em 3 toques</h2>
+    <ol>
+      <li>Toque em <b>"Chegou material"</b> (botão verde).</li>
+      <li>Escolha o material ou toque no ícone de <b>código de barras</b>.</li>
+      <li>Digite a quantidade e toque em <b>"Registrar entrada"</b>.</li>
+    </ol>
+    <div class="tip">"Retirar material" (botão vermelho) funciona igual. <b>O app não deixa tirar mais do que existe.</b></div>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots/13-entrada.png"></div>
+</section>
+
+<!-- 8 material -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Passo 3 · Ler código / procurar</div>
+    <h2>Tudo sobre o material numa tela</h2>
+    <ul>
+      <li>Saldo, mínimo, máximo e custo.</li>
+      <li><b>Endereço</b>: em qual rua e prateleira está.</li>
+      <li><b>Histórico</b>: quem tirou, quando e para quê.</li>
+      <li>Sugestão de quanto comprar.</li>
+    </ul>
+    <div class="tip">Na demo, aponte a câmera para o código de barras de qualquer produto. Se não estiver cadastrado, o app oferece <b>cadastrar na hora</b>.</div>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots/03-material-detalhe.png"></div>
+</section>
+
+<!-- 9 pedidos -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Passo 4 · Pedidos de material</div>
+    <h2>Pedido, aprovação e entrega</h2>
+    <ol>
+      <li>O setor faz o pedido com os itens.</li>
+      <li>O responsável toca em <b>"Aprovar"</b>.</li>
+      <li>Ao entregar, toca em <b>"Atender"</b> e o estoque baixa sozinho.</li>
+    </ol>
+    <div class="tip">Argumento: <b>acaba o "fulano pegou e não anotou"</b>. Todo material que sai tem pedido e responsável.</div>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots/07-requisicao.png"></div>
+</section>
+
+<!-- 10 agenda -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Passo 5 · Agenda de docas</div>
+    <h2>Fim da fila de caminhões</h2>
+    <ul>
+      <li>Escolha a doca, o dia e um <b>horário livre</b>.</li>
+      <li>Horário ocupado aparece em vermelho: <b>não dá para marcar dois juntos</b>.</li>
+      <li>Na chegada: <b>Portaria → Em doca → Concluído</b>.</li>
+      <li>O app mede a <b>pontualidade</b> dos fornecedores.</li>
+    </ul>
+  </div>
+  <div class="phones">
+    <div class="phone"><img src="../../marketing/video/shots/04-agenda.png"></div>
+    <div class="phone"><img src="../../marketing/video/shots/05-agendamento.png"></div>
+  </div>
+</section>
+
+<!-- 11 avisos e resumo -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Passo 6 · Avisos e resumo</div>
+    <h2>O gestor vê tudo de relance</h2>
+    <ul>
+      <li>Aviso <b>vermelho</b> na tela Início quando algo está acabando.</li>
+      <li><b>Resumo do dia</b>: pedidos pendentes, caminhões do dia, valor em estoque.</li>
+      <li><b>Contar estoque</b>: confere a prateleira e corrige as diferenças.</li>
+    </ul>
+  </div>
+  <div class="phones">
+    <div class="phone"><img src="../../marketing/video/shots/08-alertas.png"></div>
+    <div class="phone"><img src="../../marketing/video/shots/01-painel.png"></div>
+  </div>
+</section>
+
+<!-- 12 perguntas -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Perguntas frequentes</div>
+    <h2>Respostas rápidas para o cliente</h2>
+    <div class="grid">
+      <div class="card"><b>Precisa de internet?</b><span>Não. Tudo funciona e fica salvo no próprio celular.</span></div>
+      <div class="card"><b>Precisa de leitor de código?</b><span>Não. Usa a câmera do celular (código de barras e QR).</span></div>
+      <div class="card"><b>Android ou iPhone?</b><span>Os dois.</span></div>
+      <div class="card"><b>Vários celulares juntos?</b><span>Hoje cada celular guarda os seus dados. A sincronização entre aparelhos ainda não existe.</span></div>
+      <div class="card"><b>É difícil de aprender?</b><span>Não. Tem tutorial no app e botões grandes com palavras simples.</span></div>
+      <div class="card"><b>Quanto custa?</b><span>R$ 14,90.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 pitch -->
+<section class="slide dark">
+  <div class="col">
+    <div class="kicker"><i></i>Fala de 30 segundos</div>
+    <div class="quote">"Sabe aquele material que acaba sem ninguém perceber, ou o caminhão que chega e fica esperando? O Almox resolve isso pelo celular: mostra quanto tem e onde está, avisa quando está acabando e organiza a agenda das docas. É fácil, com botões grandes, funciona sem internet e custa só R$ 14,90."</div>
+  </div>
+</section>
+
+<!-- 14 preço -->
+<section class="slide dark" style="align-items:center">
+  <div class="col" style="align-items:center;text-align:center">
+    <div class="kicker"><i></i>Almox Logística</div>
+    <p class="muted" style="font-size:48px">Tudo isso por</p>
+    <div class="price">R$ 14,90</div>
+    <div class="bar"></div>
+    <p style="font-size:44px">Garanta o seu por R$ 14,90</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.slide').forEach((s, i, all) => {
+    const n = document.createElement('div');
+    n.className = 'num';
+    n.textContent = `${i + 1} / ${all.length}`;
+    s.appendChild(n);
+  });
+</script>
+</body>
+</html>

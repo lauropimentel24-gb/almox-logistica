@@ -1,0 +1,42 @@
+{
+  "voz": "Microsoft Maria Desktop",
+  "voz_neural": "pt-BR-ThalitaMultilingualNeural",
+  "velocidade": 1,
+  "falas": [
+    {
+      "inicio": 0.3,
+      "fim": 4.0,
+      "texto": "Seu almoxarifado, no bolso."
+    },
+    {
+      "inicio": 4.3,
+      "fim": 9.0,
+      "texto": "Estoque, docas e requisições. Tudo em um só aplicativo."
+    },
+    {
+      "inicio": 9.4,
+      "fim": 17.0,
+      "texto": "Aponte a câmera para o código de barras, e o material aparece na hora, com saldo e endereço."
+    },
+    {
+      "inicio": 17.3,
+      "fim": 22.0,
+      "texto": "Nada passa batido: o app avisa doca ocupada e estoque baixo."
+    },
+    {
+      "inicio": 22.4,
+      "fim": 32.0,
+      "texto": "Materiais, entradas e saídas, requisições, inventário e agenda de docas. Funciona sem internet, e é todo em português."
+    },
+    {
+      "inicio": 32.4,
+      "fim": 37.0,
+      "texto": "Tudo isso por apenas catorze reais e noventa centavos."
+    },
+    {
+      "inicio": 37.6,
+      "fim": 43.0,
+      "texto": "Almox Logística. Garanta o seu agora."
+    }
+  ]
+}
