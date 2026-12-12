@@ -1,0 +1,13 @@
+{
+  "produto": "Almox Central — Gestão de almoxarifado na prática (curso na Cakto)",
+  "preco": "R$ 59,90",
+  "checkout": "https://pay.cakto.com.br/357d487_1454645",
+  "falas": [
+    { "cena": "gancho", "texto": "O seu almoxarifado pode até funcionar. Mas, se o estoque não mostra isso, a equipe nunca vai enxergar." },
+    { "cena": "agitacao", "texto": "Hoje, o almoxarifado é o coração da operação. É onde o acerto começa, ou vira caos, em segundos." },
+    { "cena": "dores", "texto": "Planilha solta, nota sem conferência, EPI entregue sem ficha. Tudo isso prejudica o seu setor." },
+    { "cena": "solucao", "texto": "No Almox Central, você aprende na prática a mudar esse jogo: conferir a nota, separar avarias, achar o lote no mapa 3D e registrar a entrega de EPI com assinatura." },
+    { "cena": "valor", "texto": "Não é só anotar saída. É trabalhar com controle, desde o primeiro registro." },
+    { "cena": "cta", "texto": "Clique em saiba mais e comece hoje, por cinquenta e nove e noventa." }
+  ]
+}

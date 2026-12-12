@@ -1,0 +1,26 @@
+ALMOX CENTRAL   /   SOLDIN TECH
+Produto independente • kit visual
+
+01_Produto
+Use a capa quadrada na apresentação do produto.
+
+02_Area_de_membros
+Use o símbolo no espaço do logo. Se o título e o botão forem exibidos sobre a imagem pela Cakto, escolha os fundos sem texto. Para uma arte completa, escolha os arquivos Banner. Use apenas uma versão por dispositivo. Confira o recorte como aluno.
+
+03_Modulos e 04_Aulas
+As capas e as miniaturas de mesmo número formam pares. A sequência é uma proposta de conteúdo. Os arquivos são artes gráficas. Aulas e gravações devem ser preparadas antes de oferecer o curso ao público.
+
+05_Checkout
+Use a peça com as telas reais para apresentar a versão demonstrativa. O mapa 3D é esquemático.
+
+Nome sugerido
+Almox Central — Gestão de almoxarifado na prática
+
+Descrição sugerida para o cadastro
+Aprenda a usar o Almox Central com dados fictícios. Confira uma nota fiscal, separe materiais avariados, encontre lotes no mapa 3D e registre entregas de EPIs. Faça uma contagem por endereço e veja como adaptar o projeto com IA. O código é público. A oferta educacional é o passo a passo de instalação, uso e personalização. O ambiente local requer computador com Node.js 24. Hospedagem e implantação empresarial não estão incluídas.
+
+Página de apresentação
+https://lauro-pimentel-portfolio-2.rhythmicmound8.chatgpt.site/projetos/almox-central.html
+
+Código
+https://github.com/lauropimentel24-gb/almox-logistica

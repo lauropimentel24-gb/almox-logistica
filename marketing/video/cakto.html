@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Almox Central — anúncio Cakto</title>
+<!-- Modelo: python cakto_montar.py gera cakto.html com os tempos da narração embutidos. -->
+<style>
+  :root { --bg:#0A0A0B; --ink:#F5F3EE; --dim:#9A958C; --or:#FF6B1A; --or2:#FF8A3D; --red:#FF3B30; --card:#141416; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+  body { font-family:"Bahnschrift","Segoe UI",sans-serif; color:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  #bg, #fx { position:absolute; inset:0; }
+  .el { position:absolute; left:0; right:0; text-align:center; opacity:0; will-change:transform,opacity,filter; }
+  .h { font-weight:700; font-stretch:condensed; font-variation-settings:"wdth" 75, "wght" 700; text-transform:uppercase; letter-spacing:1px; line-height:.95; }
+  .xl { font-size:190px; } .l { font-size:122px; } .m { font-size:96px; } .s { font-size:62px; } .xs { font-size:44px; }
+  .or { color:var(--or); text-shadow:0 0 40px rgba(255,107,26,.55); }
+  .red { color:var(--red); text-shadow:0 0 50px rgba(255,59,48,.75); }
+  .dimc { color:var(--dim); }
+  .tag { display:inline-flex; align-items:center; gap:22px; padding:26px 44px; border-radius:18px; background:rgba(255,59,48,.12); border:3px solid var(--red); box-shadow:0 0 60px rgba(255,59,48,.35); }
+  .tag svg { width:64px; height:64px; }
+  .phone { position:absolute; width:540px; height:1120px; left:270px; border-radius:72px; background:#050505; padding:18px; box-shadow:0 0 0 3px #2a2a2e, 0 60px 140px rgba(255,107,26,.28); opacity:0; }
+  .phone img { position:absolute; inset:18px; width:calc(100% - 36px); height:calc(100% - 36px); border-radius:56px; object-fit:cover; object-position:top; opacity:0; }
+  .chip { display:inline-flex; align-items:center; gap:18px; padding:24px 40px; border-radius:999px; background:var(--or); color:#111; font-size:52px; box-shadow:0 20px 60px rgba(255,107,26,.45); }
+  .sheet { position:absolute; left:120px; width:840px; border-radius:28px; background:var(--card); border:2px solid #2b2b30; box-shadow:0 0 90px rgba(255,59,48,.35); overflow:hidden; opacity:0; }
+  .sheet .row { display:grid; grid-template-columns:2.2fr 1fr 1fr 1fr; }
+  .sheet .row div { height:74px; border-right:2px solid #232327; border-bottom:2px solid #232327; font:500 30px "Segoe UI"; color:#8d8a85; display:flex; align-items:center; padding:0 18px; }
+  .sheet .row.hd div { background:#1d1d21; color:#cfcac2; font-weight:700; }
+  .sheet .bad { color:var(--red) !important; font-weight:700 !important; }
+  .bar { position:absolute; left:140px; width:800px; height:40px; border-radius:20px; background:#1c1c20; overflow:hidden; opacity:0; }
+  .bar i { position:absolute; left:0; top:0; bottom:0; width:0; border-radius:20px; background:var(--or); }
+  .price { font-size:250px; line-height:1; }
+  .btn { display:inline-flex; align-items:center; gap:20px; padding:38px 80px; border-radius:24px; background:var(--or); color:#111; font-size:70px; box-shadow:0 30px 80px rgba(255,107,26,.5); }
+  #cursor { position:absolute; width:90px; height:90px; opacity:0; z-index:9; }
+  .ring { position:absolute; border-radius:50%; border:6px solid var(--or); opacity:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="cover" style="position:absolute;inset:0;opacity:0;background:url('../cakto/Almox-Central-Cakto/01_Produto/Almox-Central_1000x1000.jpg') 72% 70%/auto 135% no-repeat;filter:brightness(.38) saturate(1.1)"></div>
+
+  <!-- CENA 1 · gancho -->
+  <div class="sheet" id="sheet" style="top:1360px">
+    <div class="row hd"><div>Material</div><div>Saldo</div><div>Saída</div><div>Obs</div></div>
+    <div class="row"><div>Luva vaqueta</div><div>12?</div><div>—</div><div class="bad">#REF!</div></div>
+    <div class="row"><div>Botina nº 42</div><div class="bad">-3</div><div>5</div><div>???</div></div>
+    <div class="row"><div>Capacete branco</div><div>8</div><div class="bad">sem nota</div><div></div></div>
+    <div class="row"><div>Cabo 2,5 mm²</div><div class="bad">#N/D</div><div>2</div><div>ver c/ Zé</div></div>
+  </div>
+  <div class="el h l" id="a1" style="top:660px">Seu almoxarifado</div>
+  <div class="el h s dimc" id="a2" style="top:820px">pode até funcionar...</div>
+  <div class="el h l" id="a3" style="top:660px">Mas se o estoque</div>
+  <div class="el h l or" id="a4" style="top:800px">não mostra isso,</div>
+  <div class="el h m" id="a5" style="top:560px">a equipe</div>
+  <div class="el h xl red" id="a6" style="top:680px">NUNCA</div>
+  <div class="el h xl red" id="a6e1" style="top:680px;opacity:0">NUNCA</div>
+  <div class="el h xl red" id="a6e2" style="top:680px;opacity:0">NUNCA</div>
+  <div class="el h m" id="a7" style="top:890px">vai enxergar</div>
+
+  <!-- CENA 2 · agitação -->
+  <div class="ring" id="pulse1"></div><div class="ring" id="pulse2"></div>
+  <div class="el h m" id="b1" style="top:750px">Hoje, o almoxarifado é</div>
+  <div class="el h l or" id="b2" style="top:880px">o coração<br>da operação</div>
+  <div class="el h m" id="b3" style="top:790px">É onde o acerto começa</div>
+  <div class="bar" id="bar" style="top:990px"><i id="barfill"></i></div>
+  <div class="el h xl red" id="b4" style="top:1110px">ou vira caos</div>
+  <div class="el h m" id="b5" style="top:1340px">em segundos</div>
+  <svg id="clock" viewBox="0 0 100 100" style="position:absolute;left:440px;top:1490px;width:200px;height:200px;opacity:0">
+    <circle cx="50" cy="54" r="38" fill="none" stroke="#FF3B30" stroke-width="6"/><path d="M42 8h16M50 8v8" stroke="#FF3B30" stroke-width="6" stroke-linecap="round"/>
+    <line id="hand" x1="50" y1="54" x2="50" y2="26" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+
+  <!-- CENA 3 · dores -->
+  <div class="el" id="c1" style="top:650px"><span class="tag h s"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>Planilha solta</span></div>
+  <div class="el" id="c2" style="top:870px"><span class="tag h s"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>Nota sem conferência</span></div>
+  <div class="el" id="c3" style="top:1090px"><span class="tag h s"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg>EPI sem ficha</span></div>
+  <div class="el h m" id="c4" style="top:1380px">prejudica</div>
+  <div class="el h l red" id="c5" style="top:1490px">o seu setor</div>
+
+  <!-- CENA 4 · solução -->
+  <div class="el" id="d0" style="top:560px">
+    <div class="h" style="font-size:250px;line-height:.86">ALMOX</div>
+    <div class="h or" style="font-size:250px;line-height:.86">CENTRAL</div>
+    <div class="h xs dimc" style="margin-top:34px;letter-spacing:6px">Gestão de almoxarifado na prática</div>
+  </div>
+  <div class="el h s" id="d1" style="top:1230px">você aprende na prática<br><span class="or">a mudar esse jogo</span></div>
+  <div class="phone" id="ph" style="top:560px">
+    <img id="s1" src="shots-central/04-recebimento.png">
+    <img id="s2" src="shots-central/05-recebimentos.png">
+    <img id="s3" src="shots-central/11-armazem3d.png">
+    <img id="s4" src="shots-central/07-retirar.png">
+  </div>
+  <div class="el" id="k1" style="top:1600px"><span class="chip h">✓ Conferir a nota</span></div>
+  <div class="el" id="k2" style="top:1600px"><span class="chip h">✓ Separar avarias</span></div>
+  <div class="el" id="k3" style="top:1600px"><span class="chip h">✓ Achar o lote no mapa 3D</span></div>
+  <div class="el" id="k4" style="top:1600px"><span class="chip h">✓ EPI com assinatura</span></div>
+
+  <!-- CENA 5 · valor -->
+  <div class="el h l dimc" id="e1" style="top:700px">Não é só<br>anotar saída</div>
+  <div id="strike" style="position:absolute;left:250px;top:885px;height:12px;width:0;background:var(--red);border-radius:6px;box-shadow:0 0 30px rgba(255,59,48,.7)"></div>
+  <div class="el h m" id="e2" style="top:1090px">é trabalhar com</div>
+  <div class="el h or" id="e3" style="top:1210px;font-size:220px">CONTROLE</div>
+  <div class="el h s" id="e4" style="top:1470px">desde o primeiro registro</div>
+
+  <!-- CENA 6 · CTA -->
+  <div class="el h l" id="f1" style="top:330px">Clique em<br><span class="or">saiba mais</span></div>
+  <div class="el" id="f2" style="top:720px"><span class="btn h">Saiba mais ›</span></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#F5F3EE" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>
+  <div class="ring" id="click"></div>
+  <div class="el h s" id="f3" style="top:1010px">comece hoje por</div>
+  <div class="el h or price" id="f4" style="top:1100px">R$ 59,90</div>
+  <div class="el xs" id="f5" style="top:1400px;font-weight:600;color:#E7E2D8;line-height:1.35">Curso: instalação, uso e personalização<br>do Almox Central com dados fictícios</div>
+  <div class="el" id="f6" style="top:1740px;font-size:32px;color:#8f8a82">Código público · requer Node.js 24 · hospedagem não inclusa</div>
+</div>
+
+<script>
+const TEMPOS = {"voz": "pt-BR-ThalitaMultilingualNeural", "falas": [{"inicio": 0.25, "fim": 7.234, "arquivo": "audio/cakto-thalita-0.mp3", "texto": "O seu almoxarifado pode até funcionar. Mas, se o estoque não mostra isso, a equipe nunca vai enxergar.", "palavras": [{"t": 0.3, "d": 0.1, "w": "O"}, {"t": 0.4, "d": 0.3125, "w": "seu"}, {"t": 0.713, "d": 0.875, "w": "almoxarifado"}, {"t": 1.587, "d": 0.225, "w": "pode"}, {"t": 1.812, "d": 0.2875, "w": "até"}, {"t": 2.1, "d": 0.6125, "w": "funcionar"}, {"t": 3.05, "d": 0.4875, "w": "Mas"}, {"t": 3.7, "d": 0.125, "w": "se"}, {"t": 3.825, "d": 0.05, "w": "o"}, {"t": 3.875, "d": 0.4, "w": "estoque"}, {"t": 4.275, "d": 0.125, "w": "não"}, {"t": 4.4, "d": 0.45, "w": "mostra"}, {"t": 4.85, "d": 0.2875, "w": "isso"}, {"t": 5.3, "d": 0.0875, "w": "a"}, {"t": 5.388, "d": 0.3625, "w": "equipe"}, {"t": 5.75, "d": 0.5125, "w": "nunca"}, {"t": 6.263, "d": 0.15, "w": "vai"}, {"t": 6.412, "d": 0.4625, "w": "enxergar"}]}, {"inicio": 7.584, "fim": 15.264, "arquivo": "audio/cakto-thalita-1.mp3", "texto": "Hoje, o almoxarifado é o coração da operação. É onde o acerto começa, ou vira caos, em segundos.", "palavras": [{"t": 7.634, "d": 0.4875, "w": "Hoje"}, {"t": 8.322, "d": 0.1, "w": "o"}, {"t": 8.421, "d": 1.05, "w": "almoxarifado"}, {"t": 9.471, "d": 0.0875, "w": "é"}, {"t": 9.559, "d": 0.0625, "w": "o"}, {"t": 9.621, "d": 0.6, "w": "coração"}, {"t": 10.221, "d": 0.1125, "w": "da"}, {"t": 10.334, "d": 0.6625, "w": "operação"}, {"t": 11.359, "d": 0.175, "w": "É"}, {"t": 11.534, "d": 0.3, "w": "onde"}, {"t": 11.834, "d": 0.05, "w": "o"}, {"t": 11.884, "d": 0.425, "w": "acerto"}, {"t": 12.309, "d": 0.525, "w": "começa"}, {"t": 13.034, "d": 0.2, "w": "ou"}, {"t": 13.234, "d": 0.3, "w": "vira"}, {"t": 13.534, "d": 0.425, "w": "caos"}, {"t": 14.121, "d": 0.1, "w": "em"}, {"t": 14.221, "d": 0.6875, "w": "segundos"}]}, {"inicio": 15.614, "fim": 22.55, "arquivo": "audio/cakto-thalita-2.mp3", "texto": "Planilha solta, nota sem conferência, EPI entregue sem ficha. Tudo isso prejudica o seu setor.", "palavras": [{"t": 15.664, "d": 0.4125, "w": "Planilha"}, {"t": 16.076, "d": 0.525, "w": "solta"}, {"t": 16.801, "d": 0.3625, "w": "nota"}, {"t": 17.164, "d": 0.3125, "w": "sem"}, {"t": 17.476, "d": 0.725, "w": "conferência"}, {"t": 18.426, "d": 0.225, "w": "EPI"}, {"t": 18.651, "d": 0.475, "w": "entregue"}, {"t": 19.127, "d": 0.3125, "w": "sem"}, {"t": 19.439, "d": 0.5125, "w": "ficha"}, {"t": 20.301, "d": 0.3375, "w": "Tudo"}, {"t": 20.639, "d": 0.325, "w": "isso"}, {"t": 20.964, "d": 0.625, "w": "prejudica"}, {"t": 21.589, "d": 0.05, "w": "o"}, {"t": 21.639, "d": 0.1625, "w": "seu"}, {"t": 21.801, "d": 0.4, "w": "setor"}]}, {"inicio": 22.9, "fim": 33.196, "arquivo": "audio/cakto-thalita-3.mp3", "texto": "No Almox Central, você aprende na prática a mudar esse jogo: conferir a nota, separar avarias, achar o lote no mapa 3D e registrar a entrega de EPI com assinatura.", "palavras": [{"t": 22.95, "d": 0.1125, "w": "No"}, {"t": 23.062, "d": 0.45, "w": "Almox"}, {"t": 23.512, "d": 0.5125, "w": "Central"}, {"t": 24.275, "d": 0.175, "w": "você"}, {"t": 24.45, "d": 0.3875, "w": "aprende"}, {"t": 24.837, "d": 0.1125, "w": "na"}, {"t": 24.95, "d": 0.4, "w": "prática"}, {"t": 25.35, "d": 0.025, "w": "a"}, {"t": 25.375, "d": 0.25, "w": "mudar"}, {"t": 25.625, "d": 0.175, "w": "esse"}, {"t": 25.8, "d": 0.4, "w": "jogo"}, {"t": 26.425, "d": 0.45, "w": "conferir"}, {"t": 26.875, "d": 0.0625, "w": "a"}, {"t": 26.938, "d": 0.425, "w": "nota"}, {"t": 27.55, "d": 0.4875, "w": "separar"}, {"t": 28.037, "d": 0.5625, "w": "avarias"}, {"t": 28.775, "d": 0.3375, "w": "achar"}, {"t": 29.112, "d": 0.05, "w": "o"}, {"t": 29.162, "d": 0.375, "w": "lote"}, {"t": 29.537, "d": 0.075, "w": "no"}, {"t": 29.612, "d": 0.275, "w": "mapa"}, {"t": 29.887, "d": 0.6, "w": "3D"}, {"t": 30.487, "d": 0.1, "w": "e"}, {"t": 30.587, "d": 0.5625, "w": "registrar"}, {"t": 31.15, "d": 0.0375, "w": "a"}, {"t": 31.188, "d": 0.425, "w": "entrega"}, {"t": 31.612, "d": 0.125, "w": "de"}, {"t": 31.737, "d": 0.3, "w": "EPI"}, {"t": 32.037, "d": 0.125, "w": "com"}, {"t": 32.162, "d": 0.675, "w": "assinatura"}]}, {"inicio": 33.546, "fim": 38.85, "arquivo": "audio/cakto-thalita-4.mp3", "texto": "Não é só anotar saída. É trabalhar com controle, desde o primeiro registro.", "palavras": [{"t": 33.596, "d": 0.2625, "w": "Não"}, {"t": 33.858, "d": 0.1125, "w": "é"}, {"t": 33.971, "d": 0.2875, "w": "só"}, {"t": 34.258, "d": 0.35, "w": "anotar"}, {"t": 34.608, "d": 0.5, "w": "saída"}, {"t": 35.446, "d": 0.075, "w": "É"}, {"t": 35.521, "d": 0.4875, "w": "trabalhar"}, {"t": 36.008, "d": 0.175, "w": "com"}, {"t": 36.184, "d": 0.6, "w": "controle"}, {"t": 37.008, "d": 0.35, "w": "desde"}, {"t": 37.358, "d": 0.0375, "w": "o"}, {"t": 37.396, "d": 0.45, "w": "primeiro"}, {"t": 37.846, "d": 0.65, "w": "registro"}]}, {"inicio": 39.2, "fim": 43.28, "arquivo": "audio/cakto-thalita-5.mp3", "texto": "Clique em saiba mais e comece hoje, por cinquenta e nove e noventa.", "palavras": [{"t": 39.25, "d": 0.3, "w": "Clique"}, {"t": 39.55, "d": 0.1375, "w": "em"}, {"t": 39.688, "d": 0.425, "w": "saiba"}, {"t": 40.113, "d": 0.3125, "w": "mais"}, {"t": 40.425, "d": 0.1, "w": "e"}, {"t": 40.525, "d": 0.45, "w": "comece"}, {"t": 40.975, "d": 0.3375, "w": "hoje"}, {"t": 41.45, "d": 0.1125, "w": "por"}, {"t": 41.562, "d": 0.5375, "w": "cinquenta"}, {"t": 42.1, "d": 0.025, "w": "e"}, {"t": 42.125, "d": 0.2625, "w": "nove"}, {"t": 42.388, "d": 0.0125, "w": "e"}, {"t": 42.4, "d": 0.5375, "w": "noventa"}]}], "total": 43.63};
+const F = TEMPOS.falas;
+const P = (f, i) => F[f].palavras[i].t;          // início da palavra i da fala f
+const END = (f) => F[f].fim;
+const DURATION = Math.ceil((END(5) + 3.2) * 10) / 10;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const back = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const rnd = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+
+// [id, entra, sai, estilo]  estilos: pop (zoom + desfoque), up (sobe), shake (impacto), fade
+const S = [];
+const add = (id, a, b, kind = 'pop') => S.push([id, a, b, kind]);
+
+// cena 1
+add('a1', P(0,0), P(0,6) - .05); add('a2', P(0,3), P(0,6) - .05, 'up');
+add('a3', P(0,6), P(0,13) - .05); add('a4', P(0,10), P(0,13) - .05, 'shake');
+add('a5', P(0,13), END(0) + .3, 'up'); add('a6', P(0,15), END(0) + .3, 'shake'); add('a7', P(0,16), END(0) + .3, 'up');
+add('sheet', P(0,6) - .2, END(0) + .3, 'up');
+// cena 2
+add('b1', P(1,0), P(1,8) - .05, 'up'); add('b2', P(1,5), P(1,8) - .05);
+add('b3', P(1,8), END(1) + .3, 'up'); add('bar', P(1,8), END(1) + .3, 'fade');
+add('b4', P(1,13), END(1) + .3, 'shake'); add('b5', P(1,16), END(1) + .3, 'up'); add('clock', P(1,16), END(1) + .3, 'pop');
+// cena 3
+add('c1', P(2,0), END(2) + .3, 'shake'); add('c2', P(2,2), END(2) + .3, 'shake'); add('c3', P(2,5), END(2) + .3, 'shake');
+add('c4', P(2,9), END(2) + .3, 'up'); add('c5', P(2,11), END(2) + .3, 'pop');
+// cena 4
+const PH = P(3,11) - .35;
+add('d0', P(3,1) - .1, PH, 'pop'); add('d1', P(3,3), PH, 'up');
+add('ph', PH, END(3) + .35, 'up');
+add('k1', P(3,11), P(3,14) - .02); add('k2', P(3,14), P(3,16) - .02); add('k3', P(3,16), P(3,23) - .02); add('k4', P(3,23), END(3) + .35);
+// cena 5
+add('e1', P(4,0), END(4) + .3, 'up'); add('e2', P(4,5), END(4) + .3, 'up'); add('e3', P(4,8), END(4) + .3, 'shake'); add('e4', P(4,9), END(4) + .3, 'up');
+// cena 6
+add('f1', P(5,0), 99); add('f2', P(5,1), 99, 'pop'); add('f3', P(5,7), 99, 'up'); add('f4', P(5,8), 99, 'shake');
+add('f5', P(5,8) + .5, 99, 'up'); add('f6', P(5,8) + 1.0, 99, 'fade');
+
+function style(el, t, a, b, kind) {
+  if (t < a - .01 || t > b + .25) { el.style.opacity = 0; return; }
+  const i = prog(t, a, kind === 'fade' ? .5 : .32), o = 1 - prog(t, b, .22);
+  let tr = '', blur = 0;
+  if (kind === 'pop') { const k = easeOut(i); tr = `scale(${1.35 - .35 * k})`; blur = (1 - k) * 14; }
+  else if (kind === 'up') { const k = easeOut(i); tr = `translateY(${(1 - k) * 70}px)`; blur = (1 - k) * 8; }
+  else if (kind === 'shake') {
+    const k = easeOut(prog(t, a, .22)); const s = Math.max(0, 1 - (t - a) / .45) * 16;
+    tr = `translate(${(rnd(t * 60) - .5) * s}px, ${(rnd(t * 61 + 3) - .5) * s}px) scale(${1.6 - .6 * k})`; blur = (1 - k) * 10;
+  }
+  tr += ` scale(${1 + (1 - o) * .08})`;
+  el.style.opacity = Math.min(kind === 'fade' ? i : clamp(i * 1.6), o);
+  el.style.transform = tr;
+  el.style.filter = blur > .3 ? `blur(${blur}px)` : 'none';
+}
+
+// fundo: malha em perspectiva + partículas
+const ctx = $('bg').getContext('2d');
+function drawBg(t, heat) {
+  ctx.fillStyle = '#0A0A0B'; ctx.fillRect(0, 0, 1080, 1920);
+  const g = ctx.createRadialGradient(540, 820, 60, 540, 820, 1100);
+  g.addColorStop(0, `rgba(${heat > .5 ? '255,59,48' : '255,107,26'},${.16 + heat * .1})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+  ctx.strokeStyle = `rgba(255,107,26,${.13})`; ctx.lineWidth = 2;
+  const hz = 1240, sp = (t * 70) % 90;
+  for (let k = 0; k < 16; k++) { const y = hz + Math.pow((k * 90 + sp) / 1440, 2) * 680; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+  for (let k = -12; k <= 12; k++) { ctx.beginPath(); ctx.moveTo(540 + k * 40, hz); ctx.lineTo(540 + k * 260, 1920); ctx.stroke(); }
+  for (let n = 0; n < 70; n++) {
+    const x = rnd(n) * 1080 + Math.sin(t * .4 + n) * 30, y = (rnd(n + 9) * 2100 - t * (18 + rnd(n + 3) * 40)) % 2100;
+    const yy = y < -60 ? y + 2100 : y, r = 1.5 + rnd(n + 5) * 3.5;
+    ctx.fillStyle = `rgba(255,${140 + rnd(n) * 80 | 0},90,${.15 + rnd(n + 2) * .35})`; ctx.beginPath(); ctx.arc(x, yy, r, 0, 7); ctx.fill();
+  }
+  if (heat > .5) for (let n = 0; n < 9; n++) { // pontos de interrogação desfocados
+    ctx.save(); ctx.globalAlpha = .18 + .12 * Math.sin(t * 2 + n); ctx.filter = 'blur(6px)';
+    ctx.fillStyle = '#FF3B30'; ctx.font = `700 ${120 + rnd(n) * 160 | 0}px Bahnschrift`;
+    ctx.fillText('?', rnd(n + 20) * 1000, 300 + rnd(n + 30) * 1400 + Math.sin(t + n) * 30); ctx.restore();
+  }
+}
+
+function seek(t) {
+  const heat = t >= P(2,0) - .2 && t < END(2) + .3 ? 1 : 0;
+  drawBg(t, heat);
+  for (const [id, a, b, kind] of S) style($(id), t, a, b, kind);
+  // eco de "NUNCA"
+  const n0 = P(0,15), ne = clamp(1 - (t - n0) / .7);
+  [['a6e1', 1], ['a6e2', 2]].forEach(([id, k]) => { const el = $(id); const on = t > n0 && t < END(0) + .3;
+    el.style.opacity = on ? ne * (.35 / k) : 0; el.style.transform = `scale(${1 + k * .12 * (1 - ne)})`; el.style.filter = 'blur(4px)'; });
+  // planilha balança levemente
+  $('sheet').style.transform += ` rotate(${-4 + Math.sin(t * 1.3) * 1.2}deg)`;
+  // pulso do coração
+  const hb = P(1,5);
+  [['pulse1', 0], ['pulse2', .45]].forEach(([id, d]) => { const el = $(id); const tt = (t - hb - d); const on = t > hb && t < P(1,8);
+    const k = ((tt % .9) + .9) % .9 / .9; const r = 160 + k * 380;
+    Object.assign(el.style, { opacity: on ? (1 - k) * .6 : 0, width: r * 2 + 'px', height: r * 2 + 'px', left: 540 - r + 'px', top: 1030 - r + 'px' }); });
+  // barra de progresso: enche em laranja, vira vermelho no "caos"
+  const bc = P(1,13), bf = $('barfill');
+  bf.style.width = (t < bc ? 20 + 60 * easeOut(prog(t, P(1,8), bc - P(1,8))) : 80 - 55 * easeOut(prog(t, bc, .5))) + '%';
+  bf.style.background = t < bc ? 'var(--or)' : 'var(--red)';
+  $('bar').style.transform = t >= bc && t < bc + .4 ? `translateX(${(rnd(t * 80) - .5) * 24}px)` : 'none';
+  $('hand').setAttribute('transform', `rotate(${(t - P(1,16)) * 540} 50 54)`);
+  // capa do produto atrás da marca e do CTA
+  const cv = Math.max(t >= P(3,1) - .1 && t < PH ? .55 * easeOut(prog(t, P(3,1) - .1, .6)) : 0, t >= P(5,0) ? easeOut(prog(t, P(5,0), .6)) : 0);
+  $('cover').style.opacity = cv;
+  $('cover').style.transform = `scale(${1.05 + (t % 30) * .004})`;
+  // telas do celular
+  const cuts = [P(3,11) - .35, P(3,14), P(3,16), P(3,23)];
+  ['s1', 's2', 's3', 's4'].forEach((id, k) => { $(id).style.opacity = t >= cuts[k] && (k === 3 || t < cuts[k + 1] + .2) ? (k === 0 ? 1 : easeOut(prog(t, cuts[k], .25))) : 0; });
+  $('ph').style.transform += ` translateY(${-Math.min(1, prog(t, PH, END(3) - PH)) * 60}px)`;
+  // risco em "anotar saída"
+  $('strike').style.width = (t > P(4,3) + .3 && t < END(4) + .3 ? 580 * easeOut(prog(t, P(4,3) + .3, .35)) : 0) + 'px';
+  // cursor clicando em "saiba mais"
+  const c0 = P(5,0), cc = P(5,3), cu = $('cursor');
+  const k = easeOut(prog(t, c0 + .3, cc - c0 - .35));
+  cu.style.opacity = t > c0 + .3 ? 1 : 0;
+  cu.style.left = (860 - 260 * k) + 'px'; cu.style.top = (1180 - 360 * k) + 'px';
+  cu.style.transform = `scale(${t > cc && t < cc + .15 ? .82 : 1})`;
+  const ck = prog(t, cc, .5), cl = $('click'), r = 30 + ck * 140;
+  Object.assign(cl.style, { opacity: t > cc && ck < 1 ? 1 - ck : 0, width: r * 2 + 'px', height: r * 2 + 'px', left: 620 - r + 'px', top: 840 - r + 'px' });
+  $('f2').style.transform += ` scale(${t > cc && t < cc + .2 ? .93 : 1 + .03 * Math.sin(t * 5) * (t > cc + .3)})`;
+}
+window.seek = seek; window.DURATION = DURATION;
+if (!location.search.includes('render')) { const t0 = performance.now(); (function loop() { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })(); }
+else seek(0);
+</script>
+</body>
+</html>
