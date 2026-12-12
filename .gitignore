@@ -45,3 +45,15 @@ dist/
 # testes e builds locais
 .test/
 marketing/video/audio/
+central/dados/
+*.almoxbak
+
+# Dados locais, credenciais e backups
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.almoxbak

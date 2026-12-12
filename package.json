@@ -24,6 +24,8 @@
   "devDependencies": {
     "@types/react": "~19.3.0",
     "esbuild": "^0.28.2",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -33,7 +35,8 @@
     "web": "expo start --web",
     "test:db": "esbuild scripts/test-db.ts --bundle --platform=node --format=esm --alias:expo-sqlite=./scripts/sqlite-node-shim.ts --outfile=.test/test-db.mjs --log-level=warning && node .test/test-db.mjs",
     "typecheck": "tsc --noEmit",
-    "web:demo": "expo export --platform web && node scripts/serve-web.mjs dist"
+    "web:demo": "expo export --platform web && node scripts/serve-web.mjs dist",
+    "lint": "expo lint"
   },
   "private": true
 }

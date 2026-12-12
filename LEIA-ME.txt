@@ -1,0 +1,21 @@
+ALMOX CENTRAL | Soldin Tech
+Versão de piloto • 12/12/2026
+
+INÍCIO RÁPIDO NO WINDOWS
+1. Extraia o ZIP inteiro em uma pasta. Tenha o Node.js 24 instalado.
+2. Abra INICIAR-DEMO.cmd com dois cliques. Na primeira vez, guarde a senha gerada na janela. Pressione uma tecla.
+3. Entre com empresa demo, usuário admin e a senha exibida. Se necessário, abra http://127.0.0.1:4173 no navegador do mesmo computador.
+4. Mantenha a janela do servidor aberta. Encerre com Ctrl+C. A demo fica em %LOCALAPPDATA%\Soldin\Almox-Demo e persiste entre execuções. Use dados fictícios.
+
+O servidor e a interface vêm compilados. Não é preciso instalar pacotes npm para testar. O servidor inicia apenas no computador local. Não abra o index.html diretamente.
+
+ROTEIRO DE 5 MINUTOS
+• Em Procurar material, busque EPI-001 e escolha Ver 3D. Gire e aproxime. O endereço laranja contém saldo. A geometria representa o cadastro, sem escala física.
+• Em Cadastros, crie um fornecedor. Em Chegou material, informe NF, lote, quantidade prevista 100, recebida 98, avariada 3 e motivo. Confira o acréscimo de 95. As 3 avariadas ficam segregadas para decisão.
+• Em Retirar material, escolha EPI, informe CA, tamanho, matrícula e setor. Peça a assinatura e confirme. Em Entregas e EPIs, filtre pela matrícula. Confira a ficha individual e registre devoluções.
+• Em Pedidos, crie uma requisição. A aprovação pede outra conta de Supervisor ou Administrador. Crie a conta em Cadastros e entre com ela. Reserve, entregue parte do pedido e confira o saldo pendente.
+• Em Contar estoque, filtre por rua e confira o endereço antes do SKU. Para divergência, outra pessoa precisa repetir a contagem. Se houver vários lotes divergentes na mesma posição, o supervisor deve ajustar por lote e recontar.
+• Em Indicadores, use Salvar PDF e selecione a impressora PDF, ou baixe o Excel. A ficha de entrega também pode ser impressa.
+• Sem conexão, alterações disponíveis ficam na fila do aparelho. Ao reconectar, abra Sincronização e confirme o envio. Não libere material até obter a confirmação do servidor.
+
+Para implantação e detalhes dos testes, veja GUIA-CENTRAL.md. Esta versão não foi publicada na internet.

@@ -21,8 +21,8 @@ const TYPES: { value: MovementType; label: string }[] = [
 export default function MovementScreen({ route, navigation }: ScreenProps<'Movement'>) {
   const [type, setType] = useState<MovementType>(route.params.type);
   const [materialId, setMaterialId] = useState<string | null>(route.params.materialId ?? null);
-  const [from, setFrom] = useState<string | null>(null);
-  const [to, setTo] = useState<string | null>(null);
+  const [origin, setFrom] = useState<string | null>();
+  const [destination, setTo] = useState<string | null>();
   const [qty, setQty] = useState('');
   const [document, setDocument] = useState('');
   const [reason, setReason] = useState('');
@@ -36,19 +36,23 @@ export default function MovementScreen({ route, navigation }: ScreenProps<'Movem
     navigation.setOptions({ title: MOVEMENT_LABEL[type] });
   }, [type, navigation]);
 
-  // Sugere endereços: origem = endereço com saldo (padrão primeiro); destino = endereço padrão.
-  useEffect(() => {
-    if (!material) return;
-    const withStock = balances.filter((b) => b.quantity > 0);
-    const def = withStock.find((b) => b.location_id === material.default_location_id) ?? withStock[0];
-    setFrom(def?.location_id ?? null);
-    setTo(type === 'TRANSFERENCIA' ? null : material.default_location_id);
-  }, [materialId, type]); // eslint-disable-line react-hooks/exhaustive-deps
+  const stocked = balances.filter((b) => b.quantity > 0);
+  const preferred = stocked.find((b) => b.location_id === material?.default_location_id) ?? stocked[0];
+  const from = origin === undefined ? preferred?.location_id ?? null : origin;
+  const to = destination === undefined ? (type === 'TRANSFERENCIA' ? null : material?.default_location_id ?? null) : destination;
+  const resetLocations = () => {
+    setFrom(undefined);
+    setTo(undefined);
+  };
+  const chooseMaterial = (id: string | null) => {
+    setMaterialId(id);
+    resetLocations();
+  };
 
   const scan = () => {
     scanBus.listen((code) => {
       const m = findMaterialByCode(code);
-      if (m) setMaterialId(m.id);
+      if (m) chooseMaterial(m.id);
       else Alert.alert('Não encontrado', `Nenhum material com o código ${code}.`);
     });
     navigation.navigate('Scanner', { mode: 'pick' });
@@ -73,7 +77,7 @@ export default function MovementScreen({ route, navigation }: ScreenProps<'Movem
       const after = getMaterial(materialId);
       const warn = after && after.quantity <= after.min_stock ? `\n\n⚠ Saldo (${fmtQty(after.quantity)}) está abaixo do mínimo (${fmtQty(after.min_stock)}).` : '';
       Alert.alert('Registrado', `${MOVEMENT_LABEL[type]} de ${fmtQty(q)} ${material?.unit} registrada.${warn}`, [
-        { text: 'Nova', onPress: () => { setQty(''); setDocument(''); } },
+        { text: 'Nova', onPress: () => { setQty(''); setDocument(''); setReason(''); resetLocations(); } },
         { text: 'Concluir', onPress: () => navigation.goBack() },
       ]);
     }
@@ -87,11 +91,11 @@ export default function MovementScreen({ route, navigation }: ScreenProps<'Movem
 
   return (
     <Screen>
-      <Chips options={TYPES} value={type} onChange={setType} />
+      <Chips options={TYPES} value={type} onChange={(v) => { setType(v); resetLocations(); }} />
       <Picker
         label="Material"
         value={materialId}
-        onChange={setMaterialId}
+        onChange={chooseMaterial}
         onScan={scan}
         options={materials.map((m) => ({ value: m.id, label: m.name, sub: `${m.sku} · saldo ${fmtQty(m.quantity)} ${m.unit}` }))}
       />

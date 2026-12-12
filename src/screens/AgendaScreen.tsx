@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -20,12 +20,15 @@ export default function AgendaScreen() {
 
   const monthStart = new Date(selected.getFullYear(), selected.getMonth(), 1);
   const gridStart = addDays(monthStart, -monthStart.getDay());
-  const [data] = useFocusData(() => {
-    const monthAppts = listAppointments(gridStart.toISOString(), addDays(gridStart, 42).toISOString()).filter(
+
+  const [data] = useFocusData(useCallback(() => {
+    const first = new Date(selected.getFullYear(), selected.getMonth(), 1);
+    const start = addDays(first, -first.getDay());
+    const monthAppts = listAppointments(start.toISOString(), addDays(start, 42).toISOString()).filter(
       (a) => a.status !== 'CANCELADO' && (type === 'TODOS' || a.type === type),
     );
     return { monthAppts, docks: listDocks() };
-  }, [selected.getTime(), type]);
+  }, [selected, type]));
 
   const dayAppts = data.monthAppts.filter((a) => sameDay(new Date(a.start_at), selected));
   const weekStart = addDays(selected, -selected.getDay());

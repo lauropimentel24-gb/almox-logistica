@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useCallback, useLayoutEffect } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Badge, Button, Card, Empty, ListItem, Muted, Row, Screen, Section } from '../components/ui';
@@ -11,7 +11,7 @@ import { MOVEMENT_COLOR, MOVEMENT_LABEL } from '../utils/labels';
 
 export default function MaterialDetailScreen({ route, navigation }: ScreenProps<'MaterialDetail'>) {
   const { id } = route.params;
-  const [data] = useFocusData(() => ({ m: getMaterial(id), balances: getBalances(id), moves: listMovements({ materialId: id, limit: 50 }) }), [id]);
+  const [data] = useFocusData(useCallback(() => ({ m: getMaterial(id), balances: getBalances(id), moves: listMovements({ materialId: id, limit: 50 }) }), [id]));
   const { m, balances, moves } = data;
 
   useLayoutEffect(() => {

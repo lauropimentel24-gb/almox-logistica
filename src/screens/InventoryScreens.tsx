@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Alert, Text, TextInput, View } from 'react-native';
 import { Badge, Bar, Button, Card, Chips, Empty, Field, Muted, Row, Screen, Section } from '../components/ui';
 import { findMaterialByCode, finishCount, getCount, getCountItems, listCategories, listCounts, listLocations, openCount, setCounted } from '../db/repo';
@@ -9,7 +9,7 @@ import { attempt, useFocusData } from '../utils/hooks';
 import { scanBus } from '../utils/scanBus';
 
 export function InventoriesScreen({ navigation }: ScreenProps<'Inventories'>) {
-  const [counts, reload] = useFocusData(() => listCounts());
+  const [counts, reload] = useFocusData(useCallback(() => listCounts(), []));
   const streets = Array.from(new Set(listLocations().map((l) => l.street)));
   const cats = listCategories();
   const [name, setName] = useState('');
@@ -66,7 +66,7 @@ export function InventoriesScreen({ navigation }: ScreenProps<'Inventories'>) {
 
 export function InventoryCountScreen({ route, navigation }: ScreenProps<'InventoryCount'>) {
   const { id } = route.params;
-  const [data, reload] = useFocusData(() => ({ c: getCount(id), items: getCountItems(id) }), [id]);
+  const [data, reload] = useFocusData(useCallback(() => ({ c: getCount(id), items: getCountItems(id) }), [id]));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [filter, setFilter] = useState<'todos' | 'pendentes' | 'divergentes'>('todos');
   const [focus, setFocus] = useState<string | null>(null);
@@ -76,6 +76,11 @@ export function InventoryCountScreen({ route, navigation }: ScreenProps<'Invento
 
   const commit = (itemId: string, text: string) => {
     const v = text.trim() === '' ? null : parseNum(text);
+    setDrafts((prev) => {
+      const next = { ...prev };
+      delete next[itemId];
+      return next;
+    });
     if (attempt(() => setCounted(itemId, v))) {
       setFocus(null);
       reload();
@@ -85,7 +90,13 @@ export function InventoryCountScreen({ route, navigation }: ScreenProps<'Invento
   const scan = () => {
     scanBus.listen((code) => {
       const m = findMaterialByCode(code);
-      const item = m && items.find((i) => i.material_id === m.id && i.counted == null);
+      const matches = items.filter((i) => i.material_id === m?.id && i.counted == null);
+      if (matches.length > 1) {
+        setFocus(null);
+        setFilter('pendentes');
+        return Alert.alert('Confira o endereço', 'Este material está em mais de uma posição. Selecione na lista a posição que está contando.');
+      }
+      const item = matches[0];
       if (!item) return Alert.alert('Item fora da lista', `O código ${code} não está pendente nesta contagem.`);
       setFocus(item.id);
     });
@@ -105,8 +116,8 @@ export function InventoryCountScreen({ route, navigation }: ScreenProps<'Invento
           let n = 0;
           if (attempt(() => (n = finishCount(id).adjustments))) {
             Alert.alert('Inventário finalizado', `${n} ajuste(s) registrados.`);
-            reload();
           }
+          reload();
         },
       },
     ]);
@@ -121,7 +132,7 @@ export function InventoryCountScreen({ route, navigation }: ScreenProps<'Invento
         <View style={{ marginTop: space(2) }}>
           <Bar value={counted} max={items.length} />
         </View>
-        {!closed && <Muted style={{ marginTop: space(2) }}>Conte sem olhar o saldo do sistema (contagem cega). O esperado só aparece após digitar.</Muted>}
+        {!closed && <Muted style={{ marginTop: space(2) }}>Conte sem olhar o saldo do sistema (contagem cega). Se houver movimentação, reconte o item no endereço afetado.</Muted>}
       </Card>
       {!closed && <Button title="Ler código para contar" icon="barcode-outline" variant="secondary" onPress={scan} style={{ marginBottom: space(3) }} />}
       {focus && <Button title="Mostrar todos os itens" small variant="ghost" onPress={() => setFocus(null)} style={{ marginBottom: space(3) }} />}

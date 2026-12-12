@@ -1,0 +1,7 @@
+OK · perfis, origem, isolamento
+OK · doca, NF, prazos, duplicidade, 100 previstos / 98 físicos / 95 livres
+OK · reserva, FEFO, pedido parcial, entrega, empréstimo, devolução e transferência
+OK · inventário concorrente, revisão independente e peso decimal
+OK · duas retiradas simultâneas, uma confirmada e outra bloqueada
+OK · revogação, logout, backup e restauração em outra base
+107 respostas HTTP verificadas

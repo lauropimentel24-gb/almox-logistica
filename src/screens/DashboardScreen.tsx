@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,7 +11,7 @@ import { APPT_STATUS } from '../utils/labels';
 
 export default function DashboardScreen() {
   const nav = useNavigation();
-  const [data] = useFocusData(() => ({ d: dashboard(), sync: pendingSyncCount() }));
+  const [data] = useFocusData(useCallback(() => ({ d: dashboard(), sync: pendingSyncCount() }), []));
   const { d, sync } = data;
   const maxOut = Math.max(1, ...d.outflowsLast7.map((x) => x.qty));
   const recv = d.appointmentsToday.filter((a) => a.type === 'RECEBIMENTO').length;
@@ -41,7 +41,7 @@ export default function DashboardScreen() {
         <Stat label="Movimentações hoje" value={String(d.movementsToday.ENTRADA + d.movementsToday.SAIDA + d.movementsToday.TRANSFERENCIA + d.movementsToday.AJUSTE)} icon="swap-vertical" tone="primary" onPress={() => nav.navigate('History')} />
       </View>
 
-      <Section title="Saídas nos últimos 7 dias">
+      <Section title="Registros de saída por dia (7 dias)">
         <Card>
           <Row style={{ alignItems: 'flex-end', height: 110, gap: space(2) }}>
             {d.outflowsLast7.map((x, i) => (
@@ -55,7 +55,7 @@ export default function DashboardScreen() {
         </Card>
       </Section>
 
-      <Section title="Ocupação das docas hoje">
+      <Section title="Tempo agendado nas docas hoje">
         <Card>
           {d.dockOccupancy.map(({ dock, usedMinutes, totalMinutes }) => {
             const pct = totalMinutes ? (usedMinutes / totalMinutes) * 100 : 0;
@@ -107,7 +107,7 @@ export default function DashboardScreen() {
 
       <Row style={{ marginTop: space(4), justifyContent: 'center' }}>
         <Ionicons name="cloud-offline-outline" size={14} color={colors.muted} />
-        <Muted style={{ marginLeft: 6 }}>Modo offline · {sync} alteração(ões) aguardando sincronização</Muted>
+        <Muted style={{ marginLeft: 6 }}>Somente neste aparelho · {sync} registro(s) na fila local</Muted>
       </Row>
     </Screen>
   );

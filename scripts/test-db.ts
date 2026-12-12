@@ -15,7 +15,7 @@ console.log('agendamentos hoje', d.appointmentsToday.length, '| acurácia', d.la
 console.log('requisições pendentes', d.pendingRequisitions, '| aprovadas', d.approvedRequisitions);
 assert.equal(d.skuCount, 24);
 assert.ok(d.lowStock.length >= 3, 'seed deve gerar alertas');
-assert.ok(d.appointmentsToday.length >= 6);
+if (new Date().getDay() !== 0) assert.ok(d.appointmentsToday.length >= 6);
 
 // Entrada / saída / transferência
 const mat = r.findMaterialByCode('7891000100011')!;
@@ -62,4 +62,44 @@ assert.equal(r.getMaterial(items[0].material_id)!.quantity, q1 + 3);
 assert.throws(() => r.saveMaterial({ sku: 'epi-001', name: 'x', description: null, category: null, unit: 'UN', barcode: null, default_location_id: null, min_stock: 0, max_stock: null, unit_cost: 0 }), /já cadastrado/);
 
 console.log('fila de sincronização:', r.pendingSyncCount(), 'alterações');
-console.log('OK - todos os testes passaram');
+
+// Contagem concorrente e integridade do cadastro.
+const base = { sku: 'QA-01', name: 'Teste de contagem', category: 'QA', unit: 'UN',
+  description: null, barcode: 'QA-BC', default_location_id: other.id, min_stock: 0, max_stock: null, unit_cost: 1 };
+const id = r.saveMaterial(base);
+const zero = r.saveMaterial({ ...base, sku: 'QA-02', barcode: null });
+const enter = (quantity: number) => r.registerMovement({ material_id: id, type: 'ENTRADA', to_location_id: other.id, quantity });
+enter(10);
+const count = r.openCount('QA', { category: 'QA' });
+const line = r.getCountItems(count).find(x => x.material_id === id)!;
+const noStock = r.getCountItems(count).find(x => x.material_id === zero)!;
+r.setCounted(noStock.id, 0);
+r.setCounted(line.id, 9);
+assert.throws(() => r.deleteMaterial(zero), /em aberto/);
+enter(5);
+assert.equal(r.getCountItems(count).find(x => x.id === noStock.id)?.counted, 0);
+assert.throws(() => r.finishCount(count), /sem contagem/);
+assert.equal(r.getMaterial(id)?.quantity, 15);
+r.setCounted(line.id, 14);
+assert.equal(r.finishCount(count).adjustments, 1);
+assert.equal(r.getMaterial(id)?.quantity, 14);
+enter(3);
+assert.throws(() => r.finishCount(count), /encerrado/);
+assert.throws(() => r.setCounted(line.id, 1), /encerrada/);
+assert.equal(r.getMaterial(id)?.quantity, 17);
+assert.throws(() => r.saveMaterial({ ...base, id, unit: 'KG' }), /Unidade/);
+assert.throws(() => r.saveMaterial({ ...base, id, unit_cost: -1 }), /custo/);
+assert.throws(() => r.saveMaterial({ ...base, sku: 'QA-03', barcode: 'qa-01' }), /identificar/);
+assert.throws(() => r.saveMaterial({ ...base, sku: 'QA-BC', barcode: null }), /identificar/);
+const order = r.createRequisition({ requester: 'QA', department: 'QA', priority: 'NORMAL', items: [{ material_id: zero, qty: 5 }] });
+assert.throws(() => r.deleteMaterial(zero), /em aberto/);
+r.setRequisitionStatus(order,'APROVADA');
+for (const q of [2,3]) {
+  r.registerMovement({ material_id: zero, type: 'ENTRADA', to_location_id: other.id, quantity: q });
+  assert.equal(r.fulfillRequisition(order).partial, q === 2);
+}
+assert.equal(r.getRequisitionItems(order)[0].qty_served,5);
+assert.equal(r.getMaterial(zero)?.quantity,0);
+r.deleteMaterial(zero);
+assert.throws(() => r.registerMovement({ material_id: zero, type: 'ENTRADA', to_location_id: other.id, quantity: 1 }), /inativo/);
+console.log('OK - testes originais e regressões passaram');

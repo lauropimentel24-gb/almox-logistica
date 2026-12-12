@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,7 +15,7 @@ import { useFocusData } from '../utils/hooks';
  */
 export default function HomeScreen() {
   const nav = useNavigation();
-  const [d] = useFocusData(() => ({ dash: dashboard(), name: getSetting('user_name', 'Almoxarife') }));
+  const [d] = useFocusData(useCallback(() => ({ dash: dashboard(), name: getSetting('user_name', 'Almoxarife') }), []));
   const low = d.dash.lowStock.length;
 
   const tiles: { icon: IconName; label: string; hint: string; color: string; bg: string; badge?: number; go: () => void }[] = [

@@ -108,6 +108,16 @@ export function saveMaterial(input: MaterialInput): string {
   if (input.min_stock < 0) throw new BusinessError('Estoque mínimo não pode ser negativo.');
   if (input.max_stock != null && input.max_stock < input.min_stock)
     throw new BusinessError('Estoque máximo deve ser maior ou igual ao mínimo.');
+  if (![input.min_stock, input.max_stock ?? 0, input.unit_cost].every(Number.isFinite) || input.unit_cost < 0)
+    throw new BusinessError('Informe limites e custo válidos e não negativos.');
+  if (db.getFirstSync(
+    `SELECT 1 FROM materials WHERE deleted = 0 AND id <> ? AND
+      (UPPER(barcode) = ? OR UPPER(sku) = UPPER(?))`,
+    input.id ?? '', sku, input.barcode?.trim() ?? '',
+  )) throw new BusinessError('SKU e código de barras não podem identificar materiais diferentes.');
+  if (input.id && getMaterial(input.id)?.unit !== input.unit.trim().toUpperCase() &&
+      db.getFirstSync('SELECT 1 FROM movements WHERE material_id = ? LIMIT 1', input.id))
+    throw new BusinessError('Unidade com movimentações registradas. Crie outro SKU para mudar a unidade.');
   const dup = db.getFirstSync<{ id: string }>('SELECT id FROM materials WHERE sku = ?', sku);
   if (dup && dup.id !== input.id) throw new BusinessError(`SKU ${sku} já cadastrado.`);
   if (input.barcode) {
@@ -148,6 +158,12 @@ export function saveMaterial(input: MaterialInput): string {
 export function deleteMaterial(id: string): void {
   const m = getMaterial(id);
   if (m && m.quantity > 0) throw new BusinessError('Só é possível excluir materiais com saldo zero.');
+  if (db.getFirstSync(
+    `SELECT 1 FROM inventory_count_items i JOIN inventory_counts c ON c.id=i.count_id
+     WHERE i.material_id=? AND c.status='ABERTO'
+     UNION ALL SELECT 1 FROM requisition_items i JOIN requisitions r ON r.id=i.requisition_id
+     WHERE i.material_id=? AND r.status IN ('PENDENTE','APROVADA') LIMIT 1`, id, id,
+  )) throw new BusinessError('Material vinculado a inventário ou requisição em aberto.');
   db.runSync('UPDATE materials SET deleted = 1, updated_at = ? WHERE id = ?', nowISO(), id);
   track('materials', id, 'DELETE');
 }
@@ -180,6 +196,14 @@ function addBalance(materialId: string, locationId: string, delta: number): void
     delta,
     nowISO(),
   );
+  // Invalida somente o par SKU/endereço afetado, inclusive em inventários simultâneos.
+  db.runSync(
+    `UPDATE inventory_count_items SET counted=NULL, expected=(
+       SELECT quantity FROM stock_balances WHERE material_id=? AND location_id=?)
+     WHERE material_id=? AND location_id=? AND count_id IN
+       (SELECT id FROM inventory_counts WHERE status='ABERTO')`,
+    materialId, locationId, materialId, locationId,
+  );
   track('stock_balances', `${materialId}:${locationId}`);
 }
 
@@ -210,6 +234,8 @@ export interface MovementInput {
 /** Registra um movimento e atualiza os saldos. Deve rodar dentro de transação. */
 function applyMovement(input: MovementInput): string | null {
   const { material_id, type } = input;
+  if (!db.getFirstSync('SELECT 1 FROM materials WHERE id=? AND deleted=0', material_id))
+    throw new BusinessError('Material inativo ou inexistente.');
   const qty = Number(input.quantity);
   if (!Number.isFinite(qty) || (type !== 'AJUSTE' && qty <= 0))
     throw new BusinessError('Quantidade deve ser maior que zero.');
@@ -355,7 +381,7 @@ export function createRequisition(input: RequisitionInput): string {
   if (!input.requester.trim()) throw new BusinessError('Informe o solicitante.');
   if (!input.department.trim()) throw new BusinessError('Informe o setor / centro de custo.');
   if (input.items.length === 0) throw new BusinessError('Adicione pelo menos um item.');
-  if (input.items.some((i) => !(i.qty > 0))) throw new BusinessError('Quantidades devem ser maiores que zero.');
+  if (input.items.some((i) => !Number.isFinite(i.qty) || !(i.qty > 0))) throw new BusinessError('Quantidades devem ser maiores que zero.');
   const id = uuid();
   const now = input.created_at ?? nowISO();
   db.withTransactionSync(() => {
@@ -659,15 +685,32 @@ export function getCountItems(id: string): InventoryCountItemView[] {
 
 export function setCounted(itemId: string, counted: number | null): void {
   if (counted != null && (!Number.isFinite(counted) || counted < 0)) throw new BusinessError('Contagem inválida.');
-  db.runSync('UPDATE inventory_count_items SET counted = ? WHERE id = ?', counted, itemId);
+  const result = db.runSync(
+    `UPDATE inventory_count_items SET counted=? WHERE id=? AND count_id IN
+      (SELECT id FROM inventory_counts WHERE status='ABERTO')`, counted, itemId,
+  );
+  if (!result.changes) throw new BusinessError('Contagem encerrada ou inexistente.');
 }
 
 /** Finaliza o inventário gerando ajustes para as divergências. */
 export function finishCount(id: string): { adjustments: number } {
-  const items = getCountItems(id);
-  if (items.some((i) => i.counted == null)) throw new BusinessError('Ainda há itens sem contagem.');
   let adjustments = 0;
+  let stale = false;
   db.withTransactionSync(() => {
+    if (getCount(id)?.status !== 'ABERTO') throw new BusinessError('Inventário encerrado ou inexistente.');
+    const items = getCountItems(id);
+    // Protege também contagens abertas antes desta revisão.
+    for (const i of items) {
+      const current = balanceAt(i.material_id, i.location_id);
+      if (i.expected !== current) {
+        db.runSync('UPDATE inventory_count_items SET expected=?, counted=NULL WHERE id=?', current, i.id);
+        stale = true;
+      }
+    }
+    if (stale) return;
+    if (items.some((i) => i.counted == null)) throw new BusinessError('Ainda há itens sem contagem. Reconte os pendentes.');
+    // A transação reverte o fechamento se algum ajuste falhar.
+    db.runSync("UPDATE inventory_counts SET status = 'FINALIZADO', finished_at = ? WHERE id = ?", nowISO(), id);
     for (const i of items) {
       if (i.counted !== i.expected) {
         applyMovement({
@@ -681,9 +724,9 @@ export function finishCount(id: string): { adjustments: number } {
         adjustments++;
       }
     }
-    db.runSync("UPDATE inventory_counts SET status = 'FINALIZADO', finished_at = ? WHERE id = ?", nowISO(), id);
     track('inventory_counts', id);
   });
+  if (stale) throw new BusinessError('O saldo mudou. Reconte os itens pendentes antes de finalizar.');
   return { adjustments };
 }
 
@@ -765,7 +808,7 @@ export function dashboard(): Dashboard {
     const e = new Date(s.getTime() + 86400000);
     const q =
       db.getFirstSync<{ q: number }>(
-        "SELECT COALESCE(SUM(quantity),0) AS q FROM movements WHERE type = 'SAIDA' AND created_at >= ? AND created_at < ?",
+        "SELECT COUNT(*) AS q FROM movements WHERE type = 'SAIDA' AND created_at >= ? AND created_at < ?",
         s.toISOString(),
         e.toISOString(),
       )?.q ?? 0;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -13,10 +13,8 @@ export default function MaterialsScreen() {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string>('__all');
   const [onlyLow, setOnlyLow] = useState(false);
-  const [data] = useFocusData(
-    () => ({ items: listMaterials(q, onlyLow).filter((m) => cat === '__all' || m.category === cat), cats: listCategories() }),
-    [q, cat, onlyLow],
-  );
+  const [data] = useFocusData(useCallback(() => ({ items: listMaterials(q, onlyLow).filter((m) => cat === '__all' || m.category === cat), cats: listCategories() }),
+    [q, cat, onlyLow]));
 
   return (
     <View style={ui.screen}>

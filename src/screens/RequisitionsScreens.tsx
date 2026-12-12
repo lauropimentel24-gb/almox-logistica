@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Badge, Button, Card, Chips, Empty, Field, ListItem, Muted, Row, Screen, Section } from '../components/ui';
@@ -26,7 +26,7 @@ import { scanBus } from '../utils/scanBus';
 
 export function RequisitionsScreen({ navigation }: ScreenProps<'Requisitions'>) {
   const [filter, setFilter] = useState<RequisitionStatus | 'TODAS'>('TODAS');
-  const [items] = useFocusData(() => listRequisitions(filter === 'TODAS' ? undefined : filter), [filter]);
+  const [items] = useFocusData(useCallback(() => listRequisitions(filter === 'TODAS' ? undefined : filter), [filter]));
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -160,7 +160,7 @@ export function RequisitionFormScreen({ navigation }: ScreenProps<'RequisitionFo
 
 export function RequisitionDetailScreen({ route, navigation }: ScreenProps<'RequisitionDetail'>) {
   const { id } = route.params;
-  const [data, reload] = useFocusData(() => ({ r: getRequisition(id), items: getRequisitionItems(id) }), [id]);
+  const [data, reload] = useFocusData(useCallback(() => ({ r: getRequisition(id), items: getRequisitionItems(id) }), [id]));
   const { r, items } = data;
   if (!r) return <Empty text="Requisição não encontrada." />;
 

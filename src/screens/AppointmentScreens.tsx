@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { Badge, Button, Card, Chips, Empty, Field, Muted, Row, Screen, Section } from '../components/ui';
 import { dockSlots, getAppointment, listDocks, saveAppointment, setAppointmentStatus } from '../db/repo';
@@ -34,13 +34,17 @@ export function AppointmentFormScreen({ route, navigation }: ScreenProps<'Appoin
   const [volumes, setVolumes] = useState(editing?.volumes != null ? String(editing.volumes) : '');
   const [notes, setNotes] = useState(editing?.notes ?? '');
 
+  const isEditing = !!editing;
   useEffect(() => {
-    navigation.setOptions({ title: editing ? 'Editar agendamento' : 'Novo agendamento' });
-  }, [navigation, editing]);
+    navigation.setOptions({ title: isEditing ? 'Editar agendamento' : 'Novo agendamento' });
+  }, [navigation, isEditing]);
 
-  useEffect(() => {
-    if (!eligible.some((d) => d.id === dockId)) setDockId(eligible[0]?.id ?? '');
-  }, [type]); // eslint-disable-line react-hooks/exhaustive-deps
+  const chooseType = (next: AppointmentType) => {
+    const options = docks.filter((d) => d.type === 'MISTA' || d.type === next);
+    setType(next);
+    if (!options.some((d) => d.id === dockId)) setDockId(options[0]?.id ?? '');
+    setSlotStart(null);
+  };
 
   const dock = docks.find((d) => d.id === dockId);
   const slots = dock ? dockSlots(dock, day, editing?.id) : [];
@@ -78,7 +82,7 @@ export function AppointmentFormScreen({ route, navigation }: ScreenProps<'Appoin
     <Screen>
       <Chips
         value={type}
-        onChange={setType}
+        onChange={chooseType}
         options={[
           { value: 'RECEBIMENTO', label: '↓ Recebimento' },
           { value: 'EXPEDICAO', label: '↑ Expedição' },
@@ -162,7 +166,7 @@ const NEXT: Partial<Record<AppointmentStatus, { to: AppointmentStatus; label: st
 
 export function AppointmentDetailScreen({ route, navigation }: ScreenProps<'AppointmentDetail'>) {
   const { id } = route.params;
-  const [a, reload] = useFocusData(() => getAppointment(id), [id]);
+  const [a, reload] = useFocusData(useCallback(() => getAppointment(id), [id]));
   if (!a) return <Empty text="Agendamento não encontrado." />;
   const next = NEXT[a.status];
   const delay = a.arrived_at ? Math.round((new Date(a.arrived_at).getTime() - new Date(a.start_at).getTime()) / 60000) : null;

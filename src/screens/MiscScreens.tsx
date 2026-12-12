@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Button, Card, Chips, Empty, Field, ListItem, Muted, Row, Screen, Section, type IconName } from '../components/ui';
@@ -23,7 +23,7 @@ import { MOVEMENT_COLOR, MOVEMENT_LABEL } from '../utils/labels';
 // ---------------------------------------------------------------- Alertas
 
 export function AlertsScreen({ navigation }: ScreenProps<'Alerts'>) {
-  const [d] = useFocusData(() => dashboard());
+  const [d] = useFocusData(useCallback(() => dashboard(), []));
   const zero = d.lowStock.filter((m) => m.quantity <= 0);
   const low = d.lowStock.filter((m) => m.quantity > 0);
   const item = (m: (typeof d.lowStock)[number]) => (
@@ -53,7 +53,7 @@ export function AlertsScreen({ navigation }: ScreenProps<'Alerts'>) {
 
 export function HistoryScreen({ navigation }: ScreenProps<'History'>) {
   const [type, setType] = useState<MovementType | ''>('');
-  const [moves] = useFocusData(() => listMovements({ type: type || undefined, limit: 300 }), [type]);
+  const [moves] = useFocusData(useCallback(() => listMovements({ type: type || undefined, limit: 300 }), [type]));
   return (
     <Screen>
       <Chips
@@ -81,7 +81,7 @@ export function HistoryScreen({ navigation }: ScreenProps<'History'>) {
 // ---------------------------------------------------------------- Endereços
 
 export function LocationsScreen() {
-  const [locs, reload] = useFocusData(() => listLocations());
+  const [locs, reload] = useFocusData(useCallback(() => listLocations(), []));
   const [street, setStreet] = useState('');
   const [shelf, setShelf] = useState('');
   const [position, setPosition] = useState('');
@@ -114,7 +114,7 @@ export function LocationsScreen() {
 // ---------------------------------------------------------------- Docas
 
 export function DocksScreen() {
-  const [docks, reload] = useFocusData(() => listDocks(false));
+  const [docks, reload] = useFocusData(useCallback(() => listDocks(false), []));
   const [name, setName] = useState('');
   const [type, setType] = useState<DockType>('MISTA');
   const [open, setOpen] = useState('07:00');
@@ -173,7 +173,7 @@ export function DocksScreen() {
 export function MoreScreen() {
   const nav = useNavigation();
   const [user, setUser] = useState(getSetting('user_name', 'Almoxarife'));
-  const [sync, reload] = useFocusData(() => pendingSyncCount());
+  const [sync, reload] = useFocusData(useCallback(() => pendingSyncCount(), []));
   const items: { icon: IconName; title: string; sub: string; go: () => void }[] = [
     { icon: 'help-circle-outline', title: 'Como usar o aplicativo', sub: 'Tutorial passo a passo', go: () => nav.navigate('Tutorial') },
     { icon: 'speedometer-outline', title: 'Resumo do dia', sub: 'Indicadores do almoxarifado', go: () => nav.navigate('Painel') },
@@ -198,7 +198,7 @@ export function MoreScreen() {
       <Section title="Dados e sincronização">
         <Card>
           <Muted>
-            Tudo fica salvo no aparelho (SQLite). {sync} alteração(ões) aguardam sincronização na fila local; quando houver um servidor, basta enviar a fila.
+            Dados salvos somente neste aparelho. A fila local tem {sync} registro(s). Não há sincronização nem backup automático.
           </Muted>
           <View style={{ marginTop: space(3) }}>
             <Button

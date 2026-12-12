@@ -4,9 +4,9 @@ import { useFocusEffect } from '@react-navigation/native';
 import { BusinessError } from '../db/repo';
 
 /** Recarrega os dados (síncronos, SQLite local) sempre que a tela ganha foco. */
-export function useFocusData<T>(load: () => T, deps: unknown[] = []): [T, () => void] {
+export function useFocusData<T>(load: () => T): [T, () => void] {
   const [data, setData] = useState<T>(() => load());
-  const reload = useCallback(() => setData(load()), deps); // eslint-disable-line react-hooks/exhaustive-deps
+  const reload = useCallback(() => setData(load()), [load]);
   useFocusEffect(reload);
   return [data, reload];
 }
