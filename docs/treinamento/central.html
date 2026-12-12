@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Almox Central — Treinamento para vendedores</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root { --bg:#F2F5F5; --ink:#163338; --muted:#56696C; --petrol:#096655; --petrol-d:#0D3B3D; --soft:#DDEFEA; --yellow:#E9A63C; --ok:#2E7D4F; --danger:#C0392B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #888; }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--bg); page-break-after: always; display: flex; padding: 110px 130px; gap: 90px; }
+  .slide.dark { background: var(--petrol); color: #fff; }
+  .slide .col { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font-size: 30px; font-weight: 700; color: var(--petrol); text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .kicker i { width: 18px; height: 18px; background: var(--yellow); border-radius: 4px; display: inline-block; }
+  .dark .kicker { color: #CDEBE3; }
+  table { border-collapse: collapse; width: 100%; font-size: 30px; }
+  td { padding: 16px 20px; border-bottom: 2px solid #dfe7e7; vertical-align: top; line-height: 1.35; }
+  td:first-child { font-weight: 800; white-space: nowrap; color: var(--petrol); width: 1%; }
+  .warn-card { border-left: 10px solid var(--danger); }
+  h1 { font-size: 104px; line-height: 1.02; letter-spacing: -3px; font-weight: 800; }
+  h2 { font-size: 72px; line-height: 1.05; letter-spacing: -2px; font-weight: 800; margin-bottom: 34px; }
+  p, li { font-size: 36px; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  .dark .muted { color: #CFE6EA; }
+  ul { list-style: none; }
+  ul li { padding-left: 54px; position: relative; margin-bottom: 18px; }
+  ul li::before { content: ""; position: absolute; left: 0; top: 16px; width: 26px; height: 26px; border-radius: 7px; background: var(--yellow); }
+  ol { list-style: none; counter-reset: n; }
+  ol li { counter-increment: n; padding-left: 78px; position: relative; margin-bottom: 22px; }
+  ol li::before { content: counter(n); position: absolute; left: 0; top: 2px; width: 52px; height: 52px; border-radius: 50%; background: var(--petrol); color: #fff; font-weight: 800; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+  .phone { width: 400px; height: 866px; border-radius: 56px; background: #0F1418; padding: 12px; box-shadow: 0 40px 90px rgba(10,40,50,.25); flex: none; align-self: center; }
+  .phone img { width: 100%; height: 100%; border-radius: 45px; object-fit: cover; object-position: top; display: block; }
+  .phones { display: flex; gap: 40px; align-items: center; }
+  .phones .phone { width: 340px; height: 736px; border-radius: 48px; }
+  .phones .phone img { border-radius: 38px; }
+  .tip { margin-top: 30px; background: #fff; border-left: 10px solid var(--yellow); border-radius: 14px; padding: 24px 30px; font-size: 31px; line-height: 1.4; }
+  .tip b { color: var(--petrol); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
+  .card { background: #fff; border-radius: 22px; padding: 30px 34px; box-shadow: 0 10px 30px rgba(9,102,85,.08); }
+  .card b { display: block; font-size: 34px; margin-bottom: 8px; }
+  .card span { font-size: 28px; color: var(--muted); line-height: 1.4; display: block; }
+  .num { position: absolute; right: 60px; bottom: 40px; font-size: 24px; color: var(--muted); }
+  .dark .num { color: #CFE6EA; }
+  .quote { font-size: 44px; line-height: 1.5; font-weight: 500; background: rgba(255,255,255,.08); border-radius: 28px; padding: 50px 60px; }
+  .price { font-size: 190px; font-weight: 800; letter-spacing: -6px; line-height: 1; }
+  .bar { width: 380px; height: 14px; border-radius: 7px; background: var(--yellow); margin: 30px 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 capa -->
+<section class="slide dark">
+  <div class="col">
+    <div class="kicker"><i></i>Treinamento para vendedores</div>
+    <h1>Almox Central</h1>
+    <div class="bar"></div>
+    <p class="muted" style="font-size:44px">Da doca à prateleira, sob controle.<br>Como funciona, como demonstrar e o que responder ao cliente.</p>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots-central/01-inicio.png"></div>
+</section>
+
+<!-- 2 o que é -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>O que é</div>
+    <h2>Um sistema de almoxarifado que roda num computador da própria empresa.</h2>
+    <ul>
+      <li>Abre no <b>celular, tablet ou PC</b> pelo navegador e pode ser instalado como aplicativo.</li>
+      <li>Cada empresa tem <b>a sua base</b>. Os dados ficam no computador do cliente, não na nuvem.</li>
+      <li>Cada pessoa entra com <b>o próprio usuário</b>, e o sistema registra quem fez cada ação.</li>
+      <li>Telas com <b>botões grandes</b> e palavras do dia a dia: "Chegou material", "Retirar material".</li>
+    </ul>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots-central/13-menu.png"></div>
+</section>
+
+<!-- 3 problema -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>O problema do cliente</div>
+    <h2>O que acontece hoje sem controle</h2>
+    <div class="grid">
+      <div class="card"><b>A carga chega errada</b><span>Faltou ou veio avariado, e ninguém registrou contra a nota.</span></div>
+      <div class="card"><b>EPI sem ficha</b><span>Entregou o equipamento, mas não tem assinatura nem CA anotado.</span></div>
+      <div class="card"><b>Pedido sem saldo</b><span>Aprovaram o pedido e o material já tinha sido usado em outro.</span></div>
+      <div class="card"><b>"Onde está isso?"</b><span>Tempo perdido procurando material e lote nas prateleiras.</span></div>
+      <div class="card"><b>Validade vencida</b><span>Usaram o lote novo e o antigo venceu parado.</span></div>
+      <div class="card"><b>Inventário que não bate</b><span>Contou uma vez, ajustou errado e o saldo continua furado.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 perfis -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Quem usa</div>
+    <h2>Cinco perfis, cada um com o seu papel</h2>
+    <table>
+      <tr><td>Administrador</td><td>Equipe, ajustes, recebimentos, pedidos, inventário, indicadores e auditoria</td></tr>
+      <tr><td>Supervisor</td><td>Decide avarias, aprova pedidos, faz ajustes e fecha inventário</td></tr>
+      <tr><td>Almoxarife</td><td>Cadastra materiais, transfere, entrega, recebe devoluções, reserva e conta</td></tr>
+      <tr><td>Conferente</td><td>Doca, fornecedor, recebimento, contagem e solicitação</td></tr>
+      <tr><td>Solicitante</td><td>Consulta o catálogo, abre pedidos e acompanha os seus</td></tr>
+    </table>
+    <div class="tip">Argumento: <b>quem pede não aprova o próprio pedido</b>. A aprovação exige outra pessoa.</div>
+  </div>
+</section>
+
+<!-- 5 recebimento -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Chegou material</div>
+    <h2>Conferência na doca, contra a nota</h2>
+    <ol>
+      <li>Escolha o <b>fornecedor</b> e informe a <b>NF</b>.</li>
+      <li>Material, endereço, <b>lote</b> e validade.</li>
+      <li>Quantidade da nota, <b>recebido físico</b> e <b>avariados</b>.</li>
+      <li>Se houver diferença, escreva o motivo e, se quiser, tire foto.</li>
+    </ol>
+    <div class="tip">Exemplo da demo: nota de <b>100</b>, chegaram <b>98</b>, <b>3</b> avariados. O sistema libera <b>95</b>, separa os 3 para decisão e registra a falta de 2.</div>
+  </div>
+  <div class="phones"><div class="phone"><img src="../../marketing/video/shots-central/04-recebimento.png"></div><div class="phone"><img src="../../marketing/video/shots-central/05-recebimentos.png"></div></div>
+</section>
+
+<!-- 6 EPIs -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Retirar material · EPI</div>
+    <h2>Entrega de EPI com assinatura</h2>
+    <ol>
+      <li>Escolha o material e o tipo <b>EPI</b>.</li>
+      <li>Informe <b>CA</b>, tamanho, setor, nome e <b>matrícula</b>.</li>
+      <li>O funcionário <b>assina na tela</b> e você confirma.</li>
+    </ol>
+    <div class="tip">Em <b>Entregas e EPIs</b> sai a <b>ficha individual</b> por matrícula, pronta para imprimir, e dá para registrar a devolução.</div>
+  </div>
+  <div class="phones"><div class="phone"><img src="../../marketing/video/shots-central/07-retirar.png"></div><div class="phone"><img src="../../marketing/video/shots-central/06-epis.png"></div></div>
+</section>
+
+<!-- 7 pedidos -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Pedidos</div>
+    <h2>Pedido, aprovação, reserva e entrega</h2>
+    <ol>
+      <li>O setor abre o pedido com os itens.</li>
+      <li>Supervisor ou administrador <b>aprova e reserva</b> o saldo.</li>
+      <li>A entrega pode ser <b>parcial</b>: o que faltar fica pendente.</li>
+    </ol>
+    <div class="tip">Material reservado <b>não aparece como disponível</b> para outro pedido. Pedido cancelado libera a reserva.</div>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots-central/08-pedidos.png"></div>
+</section>
+
+<!-- 8 lotes e 3D -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Lotes, validade e armazém 3D</div>
+    <h2>Sai primeiro o lote certo</h2>
+    <ul>
+      <li>Cada saldo tem <b>lote e posição</b>.</li>
+      <li>O sistema indica o lote mais antigo ou o que <b>vence antes</b>.</li>
+      <li>Material <b>vencido</b> fica fora do disponível.</li>
+      <li>O <b>mapa 3D</b> mostra em laranja a posição com saldo.</li>
+    </ul>
+    <div class="tip">O mapa é um <b>esquema das posições cadastradas</b>, não uma planta em escala.</div>
+  </div>
+  <div class="phones"><div class="phone"><img src="../../marketing/video/shots-central/03-material.png"></div><div class="phone"><img src="../../marketing/video/shots-central/11-armazem3d.png"></div></div>
+</section>
+
+<!-- 9 inventário -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Contar estoque</div>
+    <h2>Inventário que fecha de verdade</h2>
+    <ul>
+      <li>Contagem <b>por endereço</b>: confere a posição e depois o código.</li>
+      <li>Deu diferença? <b>Outra pessoa reconta</b> antes de ajustar.</li>
+      <li>Se o material se mexeu durante o inventário, aquela linha <b>volta para recontagem</b>.</li>
+    </ul>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots-central/09-inventario.png"></div>
+</section>
+
+<!-- 10 agenda e indicadores -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Docas e indicadores</div>
+    <h2>O gestor vê tudo de relance</h2>
+    <ul>
+      <li><b>Agenda de docas</b>: caminhão, NF, horário previsto, chegada e liberação.</li>
+      <li><b>Indicadores</b>: valor em estoque, acurácia, pontualidade, giro e curva ABC.</li>
+      <li>Relatório em <b>PDF</b> e planilha em <b>Excel</b>.</li>
+    </ul>
+  </div>
+  <div class="phones"><div class="phone"><img src="../../marketing/video/shots-central/10-agenda.png"></div><div class="phone"><img src="../../marketing/video/shots-central/12-indicadores.png"></div></div>
+</section>
+
+<!-- 11 roteiro -->
+<section class="slide dark">
+  <div class="col">
+    <div class="kicker"><i></i>Roteiro de demonstração · 5 minutos</div>
+    <h2>Mostre nesta ordem</h2>
+    <ol>
+      <li>Procurar material: busque <b>EPI-001</b> e toque em <b>Ver 3D</b></li>
+      <li>Chegou material: NF com 100 previstos, 98 recebidos e 3 avariados</li>
+      <li>Retirar material: EPI com CA, matrícula e assinatura</li>
+      <li>Pedidos: criar, aprovar com outra conta e entregar parte</li>
+      <li>Contar estoque: divergência pede recontagem de outra pessoa</li>
+      <li>Indicadores: salvar o PDF ou baixar o Excel</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 12 abrir a demo -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Antes da visita</div>
+    <h2>Como abrir a demonstração no Windows</h2>
+    <ol>
+      <li>Instale o <b>Node.js 24</b> no notebook.</li>
+      <li>Baixe o ZIP do projeto e extraia a pasta inteira.</li>
+      <li>Abra <b>INICIAR-DEMO.cmd</b> com dois cliques e <b>guarde a senha</b> que aparece na primeira vez.</li>
+      <li>Entre com empresa <b>demo</b>, usuário <b>admin</b> e essa senha.</li>
+    </ol>
+    <div class="tip">Deixe a janela preta aberta durante a demonstração. Use <b>só dados fictícios</b>.</div>
+  </div>
+  <div class="phone"><img src="../../marketing/video/shots-central/00-login.png"></div>
+</section>
+
+<!-- 13 perguntas -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Perguntas frequentes</div>
+    <h2>Respostas honestas para o cliente</h2>
+    <div class="grid">
+      <div class="card"><b>Onde ficam os dados?</b><span>Num computador da própria empresa. Não há hospedagem na nuvem.</span></div>
+      <div class="card"><b>Funciona sem internet?</b><span>A última consulta fica no aparelho e as operações entram numa fila. Só valem depois que o servidor confirma.</span></div>
+      <div class="card"><b>Funciona no celular?</b><span>Sim, pelo navegador. Para usar pela rede da empresa, o técnico configura o acesso seguro (HTTPS) na implantação.</span></div>
+      <div class="card"><b>A assinatura tem valor legal?</b><span>É um registro visual da entrega. Não é assinatura certificada.</span></div>
+      <div class="card"><b>Integra com nota fiscal ou ERP?</b><span>Ainda não. A NF é digitada na conferência.</span></div>
+      <div class="card"><b>Tem backup?</b><span>Sim, cifrado e com restauração testada. Na implantação, defina quem faz e com que frequência.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 o que não prometer -->
+<section class="slide">
+  <div class="col">
+    <div class="kicker"><i></i>Combine antes de vender</div>
+    <h2>O que não prometer</h2>
+    <div class="grid">
+      <div class="card warn-card"><b>Não é nuvem</b><span>Roda no computador do cliente. Alguém precisa manter o servidor ligado.</span></div>
+      <div class="card warn-card"><b>Comece com piloto</b><span>Uma rua, um aparelho e um responsável por turno, em paralelo com o controle atual.</span></div>
+      <div class="card warn-card"><b>Sem números inventados</b><span>Não prometa economia ou ganho de tempo sem medir antes e depois.</span></div>
+      <div class="card warn-card"><b>Capacidade não medida</b><span>O limite de materiais e usuários ainda não foi testado com volume real.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 pitch -->
+<section class="slide dark">
+  <div class="col">
+    <div class="kicker"><i></i>Fala de 30 segundos</div>
+    <div class="quote">"Sabe quando a carga chega faltando e ninguém registra, ou o EPI é entregue sem ficha? O Almox Central controla o almoxarifado da doca até a prateleira: confere a nota, separa avaria, entrega EPI com assinatura, reserva o material do pedido e mostra o lote e a posição de cada item. Roda no computador da sua empresa e abre no celular. E custa só R$ 14,90."</div>
+  </div>
+</section>
+
+<!-- 16 preço -->
+<section class="slide dark" style="align-items:center">
+  <div class="col" style="align-items:center;text-align:center">
+    <div class="kicker"><i></i>Almox Central</div>
+    <p class="muted" style="font-size:48px">Tudo isso por</p>
+    <div class="price">R$ 14,90</div>
+    <div class="bar"></div>
+    <p style="font-size:44px">Garanta o seu por R$ 14,90</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.slide').forEach((s, i, all) => {
+    const n = document.createElement('div');
+    n.className = 'num';
+    n.textContent = `${i + 1} / ${all.length}`;
+    s.appendChild(n);
+  });
+</script>
+</body>
+</html>

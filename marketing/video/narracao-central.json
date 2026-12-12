@@ -1,0 +1,42 @@
+{
+  "voz": "Microsoft Maria Desktop",
+  "voz_neural": "pt-BR-ThalitaMultilingualNeural",
+  "velocidade": 1,
+  "falas": [
+    {
+      "inicio": 0.3,
+      "fim": 4.0,
+      "texto": "Da doca à prateleira, tudo sob controle."
+    },
+    {
+      "inicio": 4.3,
+      "fim": 9.0,
+      "texto": "Recebimento, entrega de EPIs e pedidos, num só sistema."
+    },
+    {
+      "inicio": 9.4,
+      "fim": 17.0,
+      "texto": "Leia o código de barras, e o saldo aparece na hora, com lote e posição."
+    },
+    {
+      "inicio": 17.3,
+      "fim": 22.0,
+      "texto": "Chegou com avaria? Fica separado, e a falta é registrada."
+    },
+    {
+      "inicio": 22.4,
+      "fim": 32.0,
+      "texto": "Lotes e validade, EPIs com assinatura, pedidos com aprovação, inventário e agenda de docas. Registra até sem internet."
+    },
+    {
+      "inicio": 32.4,
+      "fim": 37.0,
+      "texto": "Tudo isso por apenas catorze reais e noventa centavos."
+    },
+    {
+      "inicio": 37.6,
+      "fim": 43.0,
+      "texto": "Almox Central. Garanta o seu agora."
+    }
+  ]
+}

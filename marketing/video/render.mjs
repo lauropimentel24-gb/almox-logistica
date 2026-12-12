@@ -1,6 +1,7 @@
 // Renderiza index.html quadro a quadro (window.seek) e gera MP4 com ffmpeg.
 // Uso: node render.mjs            -> almox-venda-1080x1920.mp4
 //      node render.mjs --frames 2,6,13,19.5,27,35,41   -> só PNGs de revisão em review/
+//      node render.mjs --in central.html --out almox-central-1080x1920.mp4   -> vídeo da Central
 import puppeteer from 'puppeteer-core';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -11,12 +12,14 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const FPS = 30;
 const W = 1080, H = 1920;
 const args = process.argv.slice(2);
-const framesArg = args.includes('--frames') ? args[args.indexOf('--frames') + 1] : null;
+const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
+const framesArg = opt('--frames', null);
+const input = opt('--in', 'index.html');
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files'] });
 const page = await browser.newPage();
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
-await page.goto(pathToFileURL(path.resolve('index.html')).href + '?render', { waitUntil: 'load' });
+await page.goto(pathToFileURL(path.resolve(input)).href + '?render', { waitUntil: 'load' });
 await page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = r))))));
 const duration = await page.evaluate(() => window.DURATION);
 
@@ -24,11 +27,11 @@ if (framesArg) {
   fs.mkdirSync('review', { recursive: true });
   for (const s of framesArg.split(',').map(Number)) {
     await page.evaluate((x) => window.seek(x), s);
-    await page.screenshot({ path: `review/t${String(s).replace('.', '_')}.png` });
+    await page.screenshot({ path: `review/${path.parse(input).name}-t${String(s).replace('.', '_')}.png` });
     console.log('review', s);
   }
 } else {
-  const out = `almox-venda-${W}x${H}.mp4`;
+  const out = opt('--out', `almox-venda-${W}x${H}.mp4`);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', '18', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const total = Math.round(duration * FPS);

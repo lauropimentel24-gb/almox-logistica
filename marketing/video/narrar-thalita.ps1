@@ -1,20 +1,22 @@
 ﻿# Narração com a voz neural Thalita (Microsoft, a mesma do "Ler em voz alta" do Edge).
 # Usa o edge-tts (instale uma vez:  python -m pip install --user edge-tts). Gera o áudio no serviço de voz da Microsoft; precisa de internet)
 # Uso (PowerShell, dentro de marketing/video):  .\narrar-thalita.ps1
+# Central:  .\narrar-thalita.ps1 -Video almox-central-1080x1920.mp4 -Saida almox-central-narrado-1080x1920.mp4 -Config narracao-central.json
 # Ajuste falas e tempos em narracao.json; a voz em "voz_neural".
 param(
   [string]$Video = 'almox-venda-1080x1920.mp4',
-  [string]$Saida = 'almox-venda-narrado-1080x1920.mp4'
+  [string]$Saida = 'almox-venda-narrado-1080x1920.mp4',
+  [string]$Config = 'narracao.json'
 )
 $ErrorActionPreference = 'Stop'
-$cfg = Get-Content -Raw -Encoding UTF8 'narracao.json' | ConvertFrom-Json
+$cfg = Get-Content -Raw -Encoding UTF8 $Config | ConvertFrom-Json
 New-Item -ItemType Directory -Force 'audio' | Out-Null
 
 $i = 0
 $inputs = @()
 $filters = @()
 foreach ($f in $cfg.falas) {
-  $mp3 = "audio/thalita$i.mp3"
+  $mp3 = "audio/" + [IO.Path]::GetFileNameWithoutExtension($Config) + "-$i.mp3"
   $janela = [double]$f.fim - [double]$f.inicio
   # velocidade natural; só acelera um pouco se não couber na cena
   foreach ($rate in '+0%', '+8%', '+15%') {

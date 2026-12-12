@@ -57,3 +57,5 @@ central/dados/
 *.db
 *.db-*
 *.almoxbak
+marketing/video/review/
+marketing/video/almox-central-1080x1920.mp4

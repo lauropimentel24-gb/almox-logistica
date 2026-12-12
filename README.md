@@ -34,7 +34,31 @@ Crie a empresa apenas uma vez. Abra [o ambiente local](http://127.0.0.1:4173) e 
 ## Duas versões no repositório
 
 - [Almox Central](central) reúne interface web instalável, servidor Node.js, SQLite por empresa, cinco perfis, registro de ações, indicadores e exportações. A fila offline de operações selecionadas precisa de confirmação pelo servidor.
-- [Almox Logística para Expo](README-Expo.md) é a versão móvel independente com SQLite local. As duas versões compartilham regras de estoque. As bases são separadas. O [prompt original](docs/RECRIAR-COM-IA.md) e os vídeos da pasta marketing descrevem a versão Expo.
+- [Almox Logística para Expo](README-Expo.md) é a versão móvel independente com SQLite local. As duas versões compartilham regras de estoque. As bases são separadas. O [prompt original](docs/RECRIAR-COM-IA.md) descreve a versão Expo. A Central tem vídeo e slides próprios (veja abaixo).
+
+## Materiais de venda da Central
+
+| Arquivo | O que é |
+|---|---|
+| [Vídeo de venda narrado](marketing/video/almox-central-narrado-1080x1920.mp4) | Vertical, 43 s, voz neural Thalita e trilha original, com telas reais da demo |
+| [Slides para vendedores](docs/treinamento/central.pdf) | 16 páginas: o que é, perfis, recebimento, EPIs, pedidos, lotes, inventário, roteiro de 5 min, como abrir a demo, perguntas frequentes e o que não prometer |
+
+Para refazer, dentro de `marketing/video` (depois de `npm install`), com a demo da Central rodando e a senha do admin em `ALMOX_PASS`:
+
+```powershell
+node capture-central.mjs
+```
+```powershell
+node render.mjs --in central.html --out almox-central-1080x1920.mp4
+```
+```powershell
+.\narrar-thalita.ps1 -Video almox-central-1080x1920.mp4 -Saida almox-central-narrado-1080x1920.mp4 -Config narracao-central.json
+```
+```powershell
+node exportar-slides.mjs --nome central --previas
+```
+
+O primeiro comando registra um recebimento e uma entrega de EPI de exemplo. Use uma empresa de demonstração separada (`ALMOX_EMPRESA`).
 
 ## Desenvolvimento e testes
 
