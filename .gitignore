@@ -59,3 +59,6 @@ central/dados/
 *.almoxbak
 marketing/video/review/
 marketing/video/almox-central-1080x1920.mp4
+marketing/video/ads/0*.mp4
+marketing/video/ads/*-audio.wav
+marketing/video/ads/*.sfx.json

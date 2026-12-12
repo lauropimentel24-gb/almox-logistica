@@ -1,0 +1,62 @@
+/* Base visual dos anúncios do Almox Central — cores do próprio sistema */
+:root {
+  --deep: #103339; --deep2: #0A2328; --teal: #096655; --mint: #8BEFC4; --soft: #D8F4E8;
+  --amber: #E9A63C; --amber2: #F49E37; --light: #F2F5F5; --ink: #163338; --red: #E5484D;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: "Segoe UI", system-ui, sans-serif; color: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+#bg, #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#ui { position: absolute; inset: 0; }
+.it { position: absolute; opacity: 0; will-change: transform, opacity, filter; }
+.center { left: 0; right: 0; text-align: center; }
+
+/* legendas */
+.cap { font-weight: 900; font-family: "Segoe UI Black", "Segoe UI", sans-serif; line-height: 1.08; letter-spacing: -1px;
+  paint-order: stroke fill; -webkit-text-stroke: 14px var(--deep2); padding: 0 50px; }
+.cap .w { display: inline-block; opacity: 0; margin: 0 .12em; padding: 0 .1em; border-radius: .18em; transition: none; }
+.cap .w.on { opacity: 1; }
+.cap .w.act { background: var(--mint); color: var(--deep2); -webkit-text-stroke: 0; transform: scale(1.06) rotate(-1.5deg); }
+.cap .mint { color: var(--mint); } .cap .amber { color: var(--amber); } .cap .red { color: #FF6B6E; }
+.small { font-family: "Segoe UI", sans-serif; font-weight: 700; -webkit-text-stroke: 0; }
+
+/* adesivos interativos */
+.stk { display: inline-flex; align-items: center; gap: 22px; padding: 26px 40px; border-radius: 28px; font-weight: 900;
+  font-size: 50px; background: #fff; color: var(--ink); box-shadow: 0 22px 50px rgba(0,0,0,.35); white-space: nowrap; }
+.stk svg { width: 64px; height: 64px; flex: none; }
+.stk.mint { background: var(--mint); color: var(--deep2); }
+.stk.amber { background: var(--amber); color: #2a1a00; }
+.stk.dark { background: var(--deep2); color: #fff; border: 3px solid var(--mint); }
+
+/* enquete */
+.poll { width: 860px; border-radius: 40px; background: #fff; color: var(--ink); padding: 44px 44px 36px; box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+.poll h3 { font-size: 52px; font-weight: 900; line-height: 1.1; margin-bottom: 30px; text-align: center; }
+.poll .op { position: relative; height: 112px; border-radius: 24px; border: 4px solid #d5e3e3; margin-top: 20px; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 36px; font-size: 52px; font-weight: 900; }
+.poll .op i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--soft); z-index: 0; }
+.poll .op span { position: relative; z-index: 1; }
+.poll .op.ok { border-color: var(--teal); } .poll .op.ok i { background: var(--mint); }
+.poll .op.bad { border-color: #f1b5b6; } .poll .op.bad i { background: #fde3e3; }
+
+/* celular em 3D */
+.phone3d { position: absolute; width: 560px; height: 1160px; perspective: 1800px; }
+.phone3d .body { position: absolute; inset: 0; border-radius: 76px; background: #05161a; padding: 18px;
+  box-shadow: 0 0 0 4px #1d4a50, 0 70px 140px rgba(0,0,0,.55), 0 0 120px rgba(139,239,196,.18); transform-style: preserve-3d; }
+.phone3d img { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); border-radius: 60px; object-fit: cover; object-position: top; opacity: 0; }
+.phone3d .notch { position: absolute; left: 50%; top: 34px; width: 150px; height: 40px; margin-left: -75px; background: #05161a; border-radius: 20px; z-index: 3; }
+
+/* barra de progresso (estilo stories) */
+#prog { position: absolute; left: 40px; right: 40px; top: 34px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.18); overflow: hidden; z-index: 20; }
+#prog i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--mint); }
+
+/* marca */
+.logo { display: inline-flex; align-items: center; gap: 26px; }
+.logo b { font-size: 120px; font-weight: 800; letter-spacing: -4px; color: #fff; }
+.logo small { font-size: 40px; font-weight: 800; letter-spacing: 10px; color: var(--mint); margin-top: 26px; }
+.chip { display: inline-flex; align-items: center; gap: 18px; padding: 24px 38px; border-radius: 999px; background: rgba(10,35,40,.86);
+  border: 3px solid var(--mint); color: #fff; font-size: 44px; font-weight: 800; }
+.chip svg { width: 46px; height: 46px; }
+.cta { display: inline-flex; align-items: center; gap: 20px; padding: 36px 70px; border-radius: 30px; background: var(--amber);
+  color: #241500; font-size: 62px; font-weight: 900; box-shadow: 0 26px 70px rgba(233,166,60,.45); }
+.ring { position: absolute; border-radius: 50%; border: 8px solid var(--mint); opacity: 0; pointer-events: none; }

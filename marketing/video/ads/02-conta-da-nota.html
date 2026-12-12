@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8" /><title>Almox Central · Anúncio 2 · A conta da nota</title><link rel="stylesheet" href="base.css" /></head>
+<body>
+<div id="stage"><canvas id="bg" width="1080" height="1920"></canvas><canvas id="gl"></canvas><div id="ui"></div></div>
+<script src="three.iife.js"></script>
+<script src="base.js"></script>
+<script>
+const D = 23;
+const S = '../shots-central/';
+const { renderer, scene, camera } = A.gl();
+const gl = document.getElementById('gl');
+
+// palete com 100 caixas (5 × 4 × 5)
+const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x0c2a2f, roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const ringM = new THREE.Mesh(new THREE.RingGeometry(4.4, 4.5, 96), new THREE.MeshBasicMaterial({ color: 0x8befc4, transparent: true, opacity: 0.5 }));
+ringM.rotation.x = -Math.PI / 2; ringM.position.y = 0.02; scene.add(ringM);
+const wood = new THREE.MeshStandardMaterial({ color: 0xb98a55, roughness: 0.8 });
+const pallet = new THREE.Group(); scene.add(pallet);
+for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.16, 0.5), wood); b.position.set(0, 0.08, (i - 1) * 1.4); b.castShadow = true; pallet.add(b); }
+for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 3.4), wood); b.position.set((i - 3) * 0.62, 0.2, 0); b.castShadow = true; pallet.add(b); }
+const boxes = [];
+const G = new THREE.BoxGeometry(0.76, 0.56, 0.76);
+let n = 0;
+for (let y = 0; y < 5; y++) for (let z = 0; z < 4; z++) for (let x = 0; x < 5; x++) {
+  const m = new THREE.MeshStandardMaterial({ map: A.boxTex(n, { label: 'L2612-07' }), roughness: 0.85, transparent: true });
+  const b = new THREE.Mesh(G, m);
+  const home = new THREE.Vector3((x - 2) * 0.8, 0.52 + y * 0.58, (z - 1.5) * 0.8);
+  b.position.copy(home); b.castShadow = true; b.receiveShadow = true; scene.add(b);
+  boxes.push({ b, home, x, y, z, i: n++ });
+}
+// as 2 que faltaram: topo, canto; as 3 avariadas: espalhadas pelo topo
+const missing = [boxes[99], boxes[95]];
+const damaged = [boxes[82], boxes[88], boxes[91]];
+const okBoxes = boxes.filter((b) => !missing.includes(b) && !damaged.includes(b));
+const redMat = (m) => { m.color.set(0xff6b6e); m.emissive = new THREE.Color(0x5a0c0e); };
+
+// números grandes
+const big = A.el('<div class="cap" style="font-size:300px;line-height:1"><span id="num">100</span></div>', { top: '330px' });
+big.classList.add('center');
+A.at(big, 0.4, 6.4, 'slam');
+const num = big.querySelector('#num');
+A.at(A.el('<div class="cap" style="font-size:96px">A NOTA DIZ</div>', { top: '210px' }), 0.05, 2.2, 'slam').classList.add('center');
+A.sfx('impact', 0.05, 1); A.sfx('impact', 0.4, 0.8);
+A.at(A.el('<div class="cap" style="font-size:96px">CHEGARAM</div>', { top: '210px' }), 2.25, 4.3, 'pop').classList.add('center');
+A.at(A.el('<div class="cap" style="font-size:96px"><span class="red">3</span> AVARIADAS</div>', { top: '210px' }), 4.35, 6.4, 'shake').classList.add('center');
+A.sfx('whoosh', 2.6, 0.7); A.sfx('crunch', 4.6, 0.9);
+
+// enquete
+A.cap('Quantas você pode *liberar* pro estoque?', 6.6, 12.0, { y: 230, size: 80, per: 0.09 });
+A.sticker('pause', 'Pausa e responde', 7.3, 11.2, { y: 1450, rot: -3 });
+A.poll('Libero quantas?', ['100', '98', '95'], 6.9, 12.3, { y: 520, ok: 2, reveal: 11.3 });
+A.countdown(8.2, 3, { x: 430, y: 1130, size: 220 });
+A.sfx('whoosh', 6.6, 0.6);
+
+// resposta no 3D
+A.cap('*95* liberadas, / _3_ separadas, / falta de 2 registrada.', 12.5, 15.6, { y: 150, size: 78, per: 0.08 });
+const lab = (html, c) => A.el(`<span class="stk ${c}" style="font-size:44px;padding:18px 30px">${html}</span>`, { left: 0, top: 0 });
+const L1 = A.at(lab('95 no estoque', 'mint'), 13.4, 15.7, 'pop');
+const L2 = A.at(lab('3 separadas', 'amber'), 13.8, 15.7, 'pop');
+const L3 = A.at(lab('faltam 2', 'dark'), 14.2, 15.7, 'pop');
+[13.4, 13.8, 14.2].forEach((t) => A.sfx('pop', t, 0.6));
+
+// no sistema
+A.cap('O *Almox* *Central* faz essa conta na conferência da nota.', 15.8, 19.4, { y: 150, size: 64, per: 0.07 });
+A.phone([[S + '04-recebimento.png', 15.8], [S + '05-recebimentos.png', 17.4]], 15.8, 19.4, { y: 420, ry0: 24, ry1: -8 });
+A.sfx('whoosh', 15.7, 0.6);
+A.at(A.el('<span class="stk dark" style="font-size:44px">Nota 100 · Recebido 98 · Avaria 3</span>', { top: '1640px' }), 16.2, 19.3, 'up').classList.add('center');
+
+A.endcard(19.5, D, { chips: [['split', 'Avaria separada para decisão'], ['check', 'Diferença registrada com motivo']], sticker: ['comment', 'Acertou? Comenta 95', 'mint'] });
+
+const proj = (v, el, dx = -150, dy = -60) => { const p = v.clone().project(camera); el.style.left = Math.min(700, Math.max(30, (p.x * 0.5 + 0.5) * 1080 + dx)) + 'px'; el.style.top = Math.max(500, (-p.y * 0.5 + 0.5) * 1920 + dy) + 'px'; };
+A.onFrame((t) => {
+  // números
+  num.textContent = t < 2.6 ? '100' : t < 3.1 ? String(100 - Math.round(2 * A.prog(t, 2.6, 0.5))) : '98';
+  num.className = t >= 2.6 && t < 4.35 ? 'amber' : t >= 4.35 ? '' : '';
+  if (t >= 4.35) num.innerHTML = '98 <span style="font-size:120px" class="red">−3</span>';
+  // caixas
+  missing.forEach((m, k) => { const p = A.eo(A.prog(t, 2.7 + k * 0.15, 0.6)); m.b.position.copy(m.home).add(new THREE.Vector3(0, p * 4, p * 2)); m.b.material.opacity = 1 - p; m.b.visible = p < 1; });
+  damaged.forEach((d, k) => {
+    const hit = t > 4.6 + k * 0.12;
+    if (hit) redMat(d.b.material); else { d.b.material.color.set(0xffffff); d.b.material.emissive = new THREE.Color(0); }
+    const sh = hit ? Math.max(0, 1 - (t - 4.6 - k * 0.12) / 0.5) * 0.12 : 0;
+    d.b.position.copy(d.home).add(new THREE.Vector3((A.rnd(t * 50 + k) - .5) * sh, 0, (A.rnd(t * 40 + k) - .5) * sh));
+    d.b.scale.set(1, hit ? 0.85 : 1, 1); d.b.rotation.z = hit ? 0.12 * (k - 1) : 0;
+    // separação: vão para a área de avaria
+    const s = A.eio(A.prog(t, 12.6, 1.1));
+    if (s > 0) { const tgt = new THREE.Vector3(2.6 + (k - 1) * 0.85, 0.3, 3.2); d.b.position.lerpVectors(d.home, tgt, s); d.b.position.y += Math.sin(s * Math.PI) * 2.2; }
+  });
+  // câmera
+  const ang = t < 12.4 ? 0.6 + t * 0.12 : 0.6 + 12.4 * 0.12 + (t - 12.4) * 0.05;
+  const r = t < 6.5 ? 11 - t * 0.35 : 9;
+  camera.position.set(Math.sin(ang) * r, 6.2 - Math.min(t, 6) * 0.15, Math.cos(ang) * r);
+  camera.lookAt(t < 12.4 ? 0 : 1.2 * A.eio(A.prog(t, 12.4, 1)), 2, 0);
+  let on = t < 6.5 ? 1 : t < 12.4 ? 0.18 : t < 15.8 ? 1 : t > 19.5 ? 0.2 : 0;
+  if (t >= 6.5 && t < 6.9) on = 1 - A.prog(t, 6.5, 0.4) * 0.82;
+  if (t >= 12.4 && t < 12.8) on = 0.18 + A.prog(t, 12.4, 0.4) * 0.82;
+  gl.style.opacity = on;
+  if (on > 0) renderer.render(scene, camera);
+  proj(new THREE.Vector3(-0.4, 3.6, 0), L1, -150, -80);
+  proj(new THREE.Vector3(2.6, 1.2, 3.2), L2, -150, -130);
+  proj(new THREE.Vector3(1.2, 3.6, 0.6), L3, -60, -120);
+});
+A.start(D);
+</script>
+</body>
+</html>

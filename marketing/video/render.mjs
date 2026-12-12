@@ -16,12 +16,15 @@ const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const framesArg = opt('--frames', null);
 const input = opt('--in', 'index.html');
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files'] });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage();
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(path.resolve(input)).href + '?render', { waitUntil: 'load' });
 await page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = r))))));
 const duration = await page.evaluate(() => window.DURATION);
+const sfx = await page.evaluate(() => window.SFX || null);
+if (sfx && !framesArg) fs.writeFileSync(opt('--out', 'saida.mp4').replace(/\.mp4$/, '.sfx.json'), JSON.stringify({ duration, sfx }));
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
 
 if (framesArg) {
   fs.mkdirSync('review', { recursive: true });

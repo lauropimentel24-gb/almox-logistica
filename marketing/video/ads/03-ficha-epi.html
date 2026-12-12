@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8" /><title>Almox Central · Anúncio 3 · Ficha de EPI</title><link rel="stylesheet" href="base.css" /></head>
+<body>
+<div id="stage"><canvas id="bg" width="1080" height="1920"></canvas><canvas id="gl"></canvas><div id="ui"></div></div>
+<script src="three.iife.js"></script>
+<script src="base.js"></script>
+<script>
+const D = 22;
+const S = '../shots-central/';
+const { renderer, scene, camera } = A.gl();
+const gl = document.getElementById('gl');
+camera.position.set(0, 0, 9); camera.lookAt(0, 0, 0);
+
+// ficha de EPI em 3D: a textura é redesenhada a cada quadro
+const fc = document.createElement('canvas'); fc.width = 1024; fc.height = 1400;
+const fg = fc.getContext('2d');
+const tex = new THREE.CanvasTexture(fc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+const card = new THREE.Mesh(new THREE.BoxGeometry(4.4, 6.0, 0.08), [
+  new THREE.MeshStandardMaterial({ color: 0xd8f4e8 }), new THREE.MeshStandardMaterial({ color: 0xd8f4e8 }),
+  new THREE.MeshStandardMaterial({ color: 0xd8f4e8 }), new THREE.MeshStandardMaterial({ color: 0xd8f4e8 }),
+  new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 }), new THREE.MeshStandardMaterial({ color: 0x096655 })]);
+card.castShadow = true; scene.add(card);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.35 }));
+shadow.position.z = -1.2; shadow.receiveShadow = true; scene.add(shadow);
+
+const fields = [
+  ['Material', 'Botina de segurança nº 42', 7.0],
+  ['Tipo · CA', 'EPI · CA 40377', 7.5],
+  ['Tamanho · Qtd', '42 · 2 pares', 8.0],
+  ['Colaborador', 'Carlos Souza · crachá 1042', 8.6],
+  ['Ordem de serviço', 'OS 3318', 9.2],
+];
+// assinatura cursiva (mesma ideia do script de captura)
+const sig = []; for (let i = 0; i <= 120; i++) { const u = i / 120; sig.push([140 + u * 620, 1130 - Math.sin(u * 18) * 38 * (1 - u * 0.4) - Math.sin(u * 5) * 22]); }
+function drawFicha(t) {
+  fg.fillStyle = '#F2F5F5'; fg.fillRect(0, 0, 1024, 1400);
+  fg.fillStyle = '#096655'; fg.fillRect(0, 0, 1024, 150);
+  fg.fillStyle = '#fff'; fg.font = '900 62px Segoe UI Black'; fg.fillText('Ficha de EPI', 60, 98);
+  fg.fillStyle = '#8BEFC4'; fg.font = '700 34px Segoe UI'; fg.fillText('Almox Central', 700, 96);
+  fields.forEach(([k, v, ts], i) => {
+    const y = 230 + i * 150;
+    fg.fillStyle = '#5b6e70'; fg.font = '700 32px Segoe UI'; fg.fillText(k, 60, y);
+    fg.strokeStyle = '#c8d5d6'; fg.lineWidth = 3; fg.strokeRect(60, y + 18, 904, 86);
+    const n = Math.floor(v.length * A.clamp((t - ts) / 0.45));
+    if (t > ts - 0.15 && t < ts + 0.6) { fg.strokeStyle = '#096655'; fg.lineWidth = 6; fg.strokeRect(60, y + 18, 904, 86); }
+    fg.fillStyle = '#163338'; fg.font = '800 46px Segoe UI'; fg.fillText(v.slice(0, n), 84, y + 78);
+  });
+  fg.fillStyle = '#5b6e70'; fg.font = '700 32px Segoe UI'; fg.fillText('Assinatura do colaborador', 60, 1010);
+  fg.strokeStyle = '#c8d5d6'; fg.lineWidth = 3; fg.strokeRect(60, 1030, 904, 190);
+  const sp = A.clamp((t - 10.0) / 1.3);
+  if (sp > 0) { fg.strokeStyle = '#163338'; fg.lineWidth = 7; fg.lineCap = 'round'; fg.lineJoin = 'round'; fg.beginPath();
+    sig.slice(0, Math.max(2, Math.floor(sig.length * sp))).forEach(([x, y], i) => (i ? fg.lineTo(x, y) : fg.moveTo(x, y))); fg.stroke(); }
+  const st = A.prog(t, 11.6, 0.3);
+  if (st > 0) {
+    fg.save(); fg.translate(760, 1290); fg.rotate(-0.12); fg.scale(2 - A.back(st), 2 - A.back(st)); fg.globalAlpha = A.clamp(st * 2);
+    fg.strokeStyle = '#096655'; fg.lineWidth = 8; fg.strokeRect(-210, -52, 420, 104);
+    fg.fillStyle = '#096655'; fg.font = '900 50px Segoe UI Black'; fg.textAlign = 'center'; fg.fillText('ENTREGUE ✓', 0, 18); fg.restore(); fg.textAlign = 'left';
+  }
+  tex.needsUpdate = true;
+}
+
+// ——— 1. gancho (0–3.2)
+A.at(A.el('<div class="cap" style="font-size:118px">Quem pegou a<br><span class="amber">botina 42</span><br>ontem?</div>', { top: '300px' }), 0.05, 3.1, 'slam').classList.add('center');
+A.sfx('impact', 0.05, 1);
+A.sticker('comment', 'Responde rápido', 0.9, 3.1, { y: 1250, rot: 3 });
+// boca a boca
+const bubbles = [['“Foi o turno da noite”', 140, 1450, 1.5, -4], ['“Tá anotado no caderno…”', 380, 1580, 2.0, 3], ['“Acho que foi o Carlos”', 120, 1710, 2.5, -2]];
+bubbles.forEach(([tx, x, y, t, r]) => { const e = A.el(`<span class="stk" style="font-size:44px;font-weight:800">${tx}</span>`, { left: x + 'px', top: y + 'px' }); e.dataset.rot = r; A.at(e, t, 3.1, 'pop'); A.sfx('pop', t, 0.6); });
+
+// ——— 2. enquete (3.3–6.6)
+A.poll('Na sua empresa, a entrega de EPI fica…', ['Na memória de alguém', 'No caderno', 'Registrada e assinada'], 3.3, 6.6, { y: 560, ok: 2, reveal: 5.6, taps: [4.3] });
+A.countdown(4.0, 1, { x: 430, y: 1250, size: 200 });
+A.sfx('whoosh', 3.2, 0.6);
+
+// ——— 3. ficha 3D (6.7–12.6)
+A.cap('No *Almox* *Central* cada entrega vira uma ficha:', 6.75, 9.9, { y: 150, size: 70, per: 0.08 });
+A.cap('o colaborador _assina_ na tela.', 9.95, 12.5, { y: 150, size: 78, per: 0.1 });
+fields.forEach(([, , ts]) => A.sfx('type', ts, 0.5));
+A.sfx('scribble', 10.0, 0.7);
+A.sfx('stamp', 11.6, 1);
+A.sfx('whoosh', 6.6, 0.7);
+
+// ——— 4. no celular (12.7–17.4)
+A.cap('Fica no _histórico_ com CA, tamanho e OS.', 12.75, 17.3, { y: 150, size: 70, per: 0.08 });
+A.phone([[S + '07-retirar.png', 12.7], [S + '06-epis.png', 14.9]], 12.7, 17.4, { y: 420, ry0: -22, ry1: 10 });
+A.tap(560, 1450, 14.5);
+A.sfx('whoosh', 12.6, 0.6);
+A.sticker('shield', 'Quem, quando, qual EPI', 15.6, 17.3, { y: 1640, cls: 'mint', rot: -2 });
+
+// ——— 5. final
+A.endcard(17.5, D, { chips: [['sign', 'Entrega de EPI com assinatura'], ['shield', '5 perfis de acesso']], sticker: ['tag', 'Marca o técnico de segurança', 'mint'] });
+
+A.onFrame((t) => {
+  let on = 0;
+  if (t >= 6.6 && t < 12.7) {
+    drawFicha(t);
+    const e = A.eo(A.prog(t, 6.6, 0.9));
+    card.position.set(0, -0.75 - (1 - e) * 6, 0);
+    card.rotation.set(-0.25 * (1 - e) + 0.08 * Math.sin(t * 0.9), -0.55 + 0.9 * A.eio(A.prog(t, 6.6, 5.9)) - (1 - e) * 1.2, -0.05 + 0.03 * Math.sin(t * 1.3));
+    const z = 12.5 - 1.2 * A.eio(A.prog(t, 7, 4));
+    camera.position.set(0, 0.3, z); camera.lookAt(0, 0, 0);
+    if (t > 12.3) { const k = A.prog(t, 12.3, 0.4); card.position.x = -k * 8; card.rotation.y += k * 1.4; }
+    on = 1;
+  }
+  gl.style.opacity = on;
+  if (on) renderer.render(scene, camera);
+});
+A.start(D);
+</script>
+</body>
+</html>

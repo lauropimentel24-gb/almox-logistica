@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8" /><title>Almox Central · Anúncio 1 · Ache o lote</title><link rel="stylesheet" href="base.css" /></head>
+<body>
+<div id="stage"><canvas id="bg" width="1080" height="1920"></canvas><canvas id="gl"></canvas><div id="ui"></div></div>
+<script src="three.iife.js"></script>
+<script src="base.js"></script>
+<script>
+const D = 21;
+const S = '../shots-central/';
+const { renderer, scene, camera } = A.gl();
+scene.fog = new THREE.Fog(0x0a2328, 14, 34);
+const wh = A.warehouse(scene);
+const hl = A.highlight(scene, wh.bins['A-02-02']);
+const gl = document.getElementById('gl');
+
+// trajetos de câmera
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const p1 = new THREE.CatmullRomCurve3([V(11, 9, 12), V(6, 3.2, -2.4), V(0.5, 2.6, -7.4), V(-5, 4.3, -12.4), V(-8, 3, -4)]);
+const l1 = new THREE.CatmullRomCurve3([V(0, 2, -6), V(0, 2, -5), V(-4, 2, -10), V(0, 3.6, -15), V(0, 2, 0)]);
+const p2 = new THREE.CatmullRomCurve3([V(10, 9, 15), V(6, 5.2, 11), V(3.2, 3.6, 8.2)]);
+const l2 = new THREE.CatmullRomCurve3([V(0, 2, -4), V(0, 2.1, -1), V(0, 2.1, 0)]);
+const tagPos = wh.bins['A-02-02'].pos.clone().add(V(0, 0.9, 0.6));
+
+// ——— 1. desafio (0–6.2)
+A.at(A.el('<div class="cap" style="font-size:150px">ACHE O LOTE</div>', { top: '210px' }), 0.05, 6.1, 'slam').classList.add('center');
+A.sfx('impact', 0.05, 1);
+A.at(A.el('<span class="stk amber" style="font-size:96px;padding:22px 52px">L2612-07</span>', { top: '400px' }), 0.45, 6.1, 'pop').classList.add('center');
+A.sfx('pop', 0.45);
+A.cap('em *5* *segundos.* Valendo!', 0.9, 2.6, { y: 590, size: 70 });
+A.countdown(1.2, 5, { x: 790, y: 1360, size: 230 });
+A.cap('Rua C?', 2.7, 3.7, { y: 1150, size: 84, per: 0.1 });
+A.cap('Prateleira de cima?', 3.8, 4.9, { y: 1150, size: 84, per: 0.1 });
+A.cap('Atrás da caixa?', 5.0, 6.1, { y: 1150, size: 84, per: 0.1 });
+[1.25, 2.75, 3.85, 5.05].forEach((t) => A.sfx('whoosh', t - 0.15, 0.45));
+
+// ——— 2. tempo esgotado (6.2–7.7)
+A.at(A.el('<div class="cap" style="font-size:132px"><span class="red">TEMPO</span><br><span class="red">ESGOTADO</span></div>', { top: '560px' }), 6.25, 7.6, 'slam').classList.add('center');
+A.sticker('comment', 'Comenta onde você procuraria', 6.6, 7.6, { y: 1000, rot: -3 });
+
+// ——— 3. no sistema (7.7–10.8)
+A.cap('No *Almox* *Central* é assim:', 7.75, 10.7, { y: 170, size: 76, per: 0.09 });
+A.phone([[S + '01-inicio.png', 7.7], [S + '03-material.png', 8.7], [S + '11-armazem3d.png', 9.75]], 7.7, 10.75, { y: 380, ry0: -26, ry1: 12 });
+A.tap(412, 1180, 8.45);
+A.tap(690, 1040, 9.5);
+A.at(A.el('<span class="stk dark" style="font-size:46px">1. Procurar material</span>', { left: '60px', top: '1590px' }), 8.2, 9.4, 'left');
+A.at(A.el('<span class="stk dark" style="font-size:46px">2. Ver 3D</span>', { left: '60px', top: '1590px' }), 9.4, 10.7, 'left');
+A.sfx('whoosh', 7.6, 0.6);
+
+// ——— 4. resposta no 3D (10.8–15.5)
+A.cap('*A-02-02.* / Achou na hora.', 11.6, 15.4, { y: 170, size: 104, per: 0.12 });
+const card = A.el(`<div style="background:#F2F5F5;color:#163338;border-radius:26px;padding:24px 34px;box-shadow:0 20px 60px rgba(0,0,0,.45);border:4px solid #E9A63C;font-weight:800;font-size:40px;white-space:nowrap;text-align:left">
+  <div style="font-size:30px;color:#096655;letter-spacing:2px">POSIÇÃO</div>A-02-02 · Lote L2612-07<div style="font-size:34px;color:#5b6e70">Botina nº 42 · 95 pares</div></div>`, { left: '0px', top: '0px' });
+A.at(card, 12.2, 15.4, 'pop');
+A.sfx('ding', 12.2, 0.8);
+A.sfx('whoosh', 10.7, 0.7);
+const chips = [['box', 'Saldo por lote e posição'], ['clock', 'Sai primeiro o que vence antes'], ['pin', 'Mapa 3D das posições']];
+chips.forEach(([ic, tx], i) => A.at(A.el(`<span class="chip">${A.icon[ic]}${tx}</span>`, { top: 1230 + i * 120 + 'px' }), 13.3 + i * 0.35, 15.4, 'up').classList.add('center'));
+chips.forEach((_, i) => A.sfx('pop', 13.3 + i * 0.35, 0.5));
+
+// ——— 5. final (15.6–21)
+A.endcard(15.7, D, { chips: [['pin', 'Ache qualquer lote na hora'], ['shield', 'Dados fictícios para treinar']], sticker: ['save', 'Salva pra mostrar pro seu gestor', 'amber'] });
+
+A.onFrame((t) => {
+  let on = 0;
+  if (t < 6.2) { const u = A.clamp(t / 6.2); camera.position.copy(p1.getPoint(A.eio(u))); camera.lookAt(l1.getPoint(A.eio(u))); on = 1; }
+  else if (t < 7.7) { camera.position.copy(p1.getPoint(1)); camera.lookAt(l1.getPoint(1)); on = 1 - A.prog(t, 6.2, 0.5) * 0.75; }
+  else if (t >= 10.75 && t < 15.6) { const u = A.eio(A.prog(t, 10.75, 2.2)); camera.position.copy(p2.getPoint(u)); camera.lookAt(l2.getPoint(u)); on = A.prog(t, 10.75, 0.35) * (1 - A.prog(t, 15.3, 0.35)); }
+  if (t > 15.6 && t < D) { const u = A.prog(t, 15.6, D - 15.6); camera.position.set(Math.sin(u * 1.2) * 14, 10, Math.cos(u * 1.2) * 14); camera.lookAt(0, 1.5, -7); on = 0.22 * A.prog(t, 15.6, 0.6); }
+  hl(t > 11.2 && t < 15.6 ? A.eo(A.prog(t, 11.2, 0.6)) : t > 15.6 ? 0.6 : 0, t);
+  gl.style.opacity = on;
+  gl.style.filter = t > 6.2 && t < 7.7 ? 'saturate(.3) brightness(.6)' : 'none';
+  if (on > 0) renderer.render(scene, camera);
+  // cartão preso à posição destacada
+  const v = tagPos.clone().project(camera);
+  card.style.left = (v.x * 0.5 + 0.5) * 1080 - 260 + 'px';
+  card.style.top = Math.max(470, (-v.y * 0.5 + 0.5) * 1920 - 250) + 'px';
+});
+A.start(D);
+</script>
+</body>
+</html>
